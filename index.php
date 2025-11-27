@@ -689,8 +689,8 @@
     }
     
     /* Student Dashboard Styles */
-    #student-dashboard {
-      display: flex;
+    #student-dashboard.active {
+      display: flex !important;
       padding: 0;
       min-height: 100vh;
       background-color: #f8f9fa;
@@ -731,7 +731,7 @@
     .student-sidebar ul li a.active {
       background-color: #388e3c;
     }
-    .student-main-content {
+    #student-dashboard.active .student-main-content {
       flex: 1;
       padding: 40px;
       overflow-y: auto;
