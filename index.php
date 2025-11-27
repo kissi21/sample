@@ -3681,42 +3681,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <!-- Charts Section -->
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
-<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-<h3 style="margin:0 0 20px 0;color:#333;">Total Earnings</h3>
-<div style="height:250px;">
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-top:20px;">
+<h3 style="margin:0 0 20px 0;color:#333;">Total Earnings by Strand</h3>
+<div style="height:300px;">
 <canvas id="strandChart"></canvas>
-</div>
-</div>
-
-<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-<h3 style="margin:0 0 20px 0;color:#333;">Events Calendar</h3>
-<div style="font-size:12px;color:#666;">
-<div style="margin:8px 0;">📅 December 2025</div>
-<div style="margin:8px 0;">🎓 Foundation Day</div>
-<div style="margin:8px 0;">📝 Midterm Exams</div>
-<div style="margin:8px 0;">🎉 Year End Party</div>
-</div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
-<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-<h3 style="margin:0 0 15px 0;color:#333;">Top Performers</h3>
-<div style="font-size:13px;">
-<div style="padding:8px 0;border-bottom:1px solid #eee;">👤 John Reyes - 95.2%</div>
-<div style="padding:8px 0;border-bottom:1px solid #eee;">👤 Maria Santos - 94.1%</div>
-<div style="padding:8px 0;">👤 Angela Garcia - 93.8%</div>
-</div>
-</div>
-
-<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-<h3 style="margin:0 0 15px 0;color:#333;">Attendance</h3>
-<div style="text-align:center;padding:20px;">
-<div style="font-size:32px;font-weight:bold;color:#2e5f4a;">84%</div>
-<div style="color:#666;font-size:13px;margin-top:8px;">Average Attendance</div>
-</div>
-</div>
 </div>
 </div>
 <!-- Create Student Account Section -->
@@ -7690,18 +7658,11 @@ Database Technology College, Inc.</textarea>
         if (this.charts.strand) {
           this.charts.strand.destroy();
         }
-        if (this.charts.gender) {
-          this.charts.gender.destroy();
-        }
-        if (this.charts.location) {
-          this.charts.location.destroy();
-        }
-        if (this.charts.grade) {
-          this.charts.grade.destroy();
-        }
         
         // Initialize strand chart
-        const strandCtx = document.getElementById('strandChart').getContext('2d');
+        const strandChartEl = document.getElementById('strandChart');
+        if (!strandChartEl) return;
+        const strandCtx = strandChartEl.getContext('2d');
         const strandData = this.getStrandData();
         this.charts.strand = new Chart(strandCtx, {
           type: 'bar',
@@ -7729,101 +7690,6 @@ Database Technology College, Inc.</textarea>
                 'rgba(255, 159, 64, 1)',
                 'rgba(199, 199, 199, 1)',
                 'rgba(83, 102, 255, 1)'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              y: {
-                beginAtZero: true,
-                ticks: {
-                  precision: 0
-                }
-              }
-            }
-          }
-        });
-        
-        // Initialize gender chart
-        const genderCtx = document.getElementById('genderChart').getContext('2d');
-        const genderData = this.getGenderData();
-        this.charts.gender = new Chart(genderCtx, {
-          type: 'pie',
-          data: {
-            labels: genderData.labels,
-            datasets: [{
-              data: genderData.values,
-              backgroundColor: [
-                'rgba(54, 162, 235, 0.7)',
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(255, 206, 86, 0.7)'
-              ],
-              borderColor: [
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 99, 132, 1)',
-                'rgba(255, 206, 86, 1)'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false
-          }
-        });
-        
-        // Initialize location chart
-        const locationCtx = document.getElementById('locationChart').getContext('2d');
-        const locationData = this.getLocationData();
-        this.charts.location = new Chart(locationCtx, {
-          type: 'doughnut',
-          data: {
-            labels: locationData.labels,
-            datasets: [{
-              data: locationData.values,
-              backgroundColor: [
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(54, 162, 235, 0.7)',
-                'rgba(255, 206, 86, 0.7)',
-                'rgba(75, 192, 192, 0.7)',
-                'rgba(153, 102, 255, 0.7)'
-              ],
-              borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false
-          }
-        });
-        
-        // Initialize grade chart
-        const gradeCtx = document.getElementById('gradeChart').getContext('2d');
-        const gradeData = this.getGradeData();
-        this.charts.grade = new Chart(gradeCtx, {
-          type: 'bar',
-          data: {
-            labels: gradeData.labels,
-            datasets: [{
-              label: 'Number of Students',
-              data: gradeData.values,
-              backgroundColor: [
-                'rgba(75, 192, 192, 0.7)',
-                'rgba(153, 102, 255, 0.7)'
-              ],
-              borderColor: [
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)'
               ],
               borderWidth: 1
             }]
