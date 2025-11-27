@@ -922,6 +922,10 @@
       border-bottom: 1px solid #f3f4f6;
       color: #374151;
     }
+    .admin-table tbody tr {
+      background-color: #ffffff !important;
+      color: #333333 !important;
+    }
     .admin-table tbody tr:hover {
       background-color: #f9fafb;
     }
@@ -1190,6 +1194,10 @@
       color: #374151;
     }
     
+    .archive-table tbody tr {
+      background-color: #ffffff !important;
+      color: #333333 !important;
+    }
     .archive-table tbody tr:hover {
       background-color: #f9fafb;
     }
@@ -2106,6 +2114,10 @@
   color: #374151;
 }
 
+.application-table tbody tr {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
 .application-table tbody tr:hover {
   background-color: #f9fafb;
 }
