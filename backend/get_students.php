@@ -7,8 +7,8 @@ if (!isset($conn)) {
     exit;
 }
 
-$status = $_GET['status'] ?? 'all';
-$program = $_GET['program'] ?? 'all';
+$status = isset($_GET['status']) ? $_GET['status'] : 'all';
+$program = isset($_GET['program']) ? $_GET['program'] : 'all';
 
 try {
     $query = "SELECT * FROM students WHERE 1=1";
@@ -25,10 +25,13 @@ try {
     }
     
     $stmt = $conn->prepare($query);
-    $stmt->execute($params);
-    $students = $stmt->fetchAll();
-    
-    echo json_encode(['success' => true, 'data' => $students]);
+    if ($stmt) {
+        $stmt->execute($params);
+        $students = $stmt->fetchAll();
+        echo json_encode(['success' => true, 'data' => $students]);
+    } else {
+        echo json_encode(['success' => false, 'error' => 'Query preparation failed']);
+    }
 } catch(Exception $e) {
     echo json_encode(['success' => false, 'error' => $e->getMessage()]);
 }

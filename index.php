@@ -8072,6 +8072,23 @@ function toggleDropdown(event) {
   });
 }
 
+/* Toggle profile menu */
+function toggleProfileMenu() {
+  const profileMenu = document.getElementById('profileMenu');
+  if (profileMenu) {
+    profileMenu.style.display = profileMenu.style.display === 'none' ? 'block' : 'none';
+  }
+}
+
+/* Close profile menu when clicking outside */
+document.addEventListener('click', function(event) {
+  const profileMenu = document.getElementById('profileMenu');
+  const profileAvatar = event.target.closest('[onclick*="toggleProfileMenu"]');
+  if (profileMenu && !profileAvatar && !profileMenu.contains(event.target)) {
+    profileMenu.style.display = 'none';
+  }
+});
+
 /* Close dropdown when clicking outside */
 window.onclick = function(e) {
   if (!e.target.matches('.dropbtn')) {
