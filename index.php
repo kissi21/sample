@@ -3980,7 +3980,7 @@ body{
 }
 .modal{
   position:fixed;top:0;left:0;width:100%;height:100%;
-  background:rgba(0,0,0,.4);display:none;justify-content:center;align-items:center;z-index:9999;
+  background:rgba(0,0,0,.4);display:none;justify-content:center;align-items:center;z-index:99999;
 }
 .modal.open{display:flex}
 .modal-content{
@@ -4295,7 +4295,7 @@ body{
   .add-btn{background:var(--primary);color:#fff;padding:8px 14px;border:none;border-radius:6px;cursor:pointer}
   .admin-table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
   .admin-table th,.admin-table td{border:1px solid #eee;padding:10px;text-align:center}
-  .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);display:none;justify-content:center;align-items:center;z-index:9999}
+  .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);display:none;justify-content:center;align-items:center;z-index:99999}
   .modal.open{display:flex}
   .modal-content{background:#fff;padding:18px;border-radius:10px;width:92%;max-width:1000px;max-height:90vh;overflow:auto;position:relative}
   .close{position:absolute;right:12px;top:8px;cursor:pointer;font-size:22px}
