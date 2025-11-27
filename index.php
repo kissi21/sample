@@ -8080,6 +8080,38 @@ function showTrack(track) {
     </table>
   </div>
 </div>
+</section>
+
+<!-- ✅ STUDENT DASHBOARD SECTION -->
+<section class="section" id="student-dashboard">
+<div class="student-sidebar">
+<h2>Student Portal</h2>
+<ul>
+<li><a class="active" href="#" onclick="loadStudentDashboard()">My Subjects</a></li>
+<li><a href="#" onclick="alert('Coming Soon: Submit Proof of Payment')">Upload Payment Proof</a></li>
+<li><a href="#" onclick="logout()">Logout</a></li>
+</ul>
+</div>
+<div class="student-main-content">
+<div class="student-sub-section active" id="student-subjects">
+<div class="dashboard-header">
+<div class="dashboard-title">
+<h1>Your Enrolled Subjects</h1>
+<span class="dashboard-date" id="studentDate"></span>
+</div>
+<div class="student-profile">
+<span id="studentName">Student</span>
+<div class="profile-avatar">S</div>
+</div>
+</div>
+<div class="subjects-container">
+<div id="subjectsGrid" class="subjects-grid">
+<p style="text-align:center; color:#999; padding:40px;">Loading your subjects...</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 
 <!-- ✅ NEW SCRIPT -->
 <script>
