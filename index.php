@@ -114,8 +114,13 @@
       position: relative;
       z-index: 1;
     }
+    .hero.active {
+      display: flex !important;
+      z-index: 1;
+    }
     #admin-dashboard.active, #student-dashboard.active {
       padding: 0;
+      z-index: 100;
     }
 /* ✅ HERO SECTION STYLES */
 .hero {
@@ -126,7 +131,6 @@
   background-repeat: no-repeat;
   background-size: cover;
   position: relative;
-  display: flex;
   align-items: center;
   justify-content: center;
 }
