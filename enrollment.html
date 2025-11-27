@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DepEd Basic Education Enrollment Form (Printable)</title>
+<style>
+  :root {
+    --ink:#111;
+    --muted:#444;
+    --border:#222;
+    --accent:#000;
+    --pad:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font:13px/1.2 Arial, Helvetica, sans-serif;
+    color:var(--ink);
+    background:#f5f5f5;
+  }
+
+  .sheet{
+    width:210mm;        /* A4 width */
+    min-height:297mm;   /* A4 height */
+    margin:12mm auto;
+    background:#fff;
+    color:#000;
+    padding:12mm 14mm;
+    box-shadow:0 0 0.5mm rgba(0,0,0,.2);
+    border:1px solid #ddd;
+    position:relative;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom:6mm;
+  }
+  header .meta{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:10px;
+  }
+  .deped-logo{
+    width:26mm; height:26mm; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:10px;
+    margin:0 auto 4mm; border-radius:2mm;
+  }
+  h1{
+    font-size:16px; margin:3mm 0 0; letter-spacing:.2px;
+  }
+  .sub{
+    font-size:10px; color:var(--muted); margin-top:2px;
+  }
+  .badge{
+    border:1px solid var(--border);
+    padding:2px 6px; font-size:10px; border-radius:3px; white-space:nowrap;
+  }
+
+  .grid{display:grid; gap:8px}
+  .row{display:grid; gap:8px; grid-template-columns:repeat(12,1fr)}
+  .col-12{grid-column:span 12}
+  .col-9{grid-column:span 9}
+  .col-8{grid-column:span 8}
+  .col-7{grid-column:span 7}
+  .col-6{grid-column:span 6}
+  .col-5{grid-column:span 5}
+  .col-4{grid-column:span 4}
+  .col-3{grid-column:span 3}
+  .col-2{grid-column:span 2}
+  .col-1{grid-column:span 1}
+
+  .section{
+    border:1px solid var(--border);
+    padding:var(--pad);
+    border-radius:2px;
+  }
+  .section-title{
+    background:#e9e9e9;
+    border:1px solid var(--border);
+    border-bottom:0;
+    padding:6px 10px;
+    font-weight:bold;
+    letter-spacing:.2px;
+  }
+  .note{font-size:11px; color:var(--muted)}
+
+  label{
+    font-size:12px; color:#000; display:block; margin-bottom:2px;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="email"],
+  select, textarea{
+    width:100%;
+    padding:6px 8px;
+    border:1px solid #000;
+    border-radius:2px;
+    font-size:12px;
+  }
+  textarea{resize:vertical; min-height:26px}
+  .inline{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .chk{display:inline-flex; align-items:center; gap:6px; margin-right:12px; white-space:nowrap}
+  .muted-box{border:1px solid var(--border); padding:8px; border-radius:2px; background:#fafafa}
+
+  .foot{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px;
+  }
+  .line{border-bottom:1px solid #000; height:28px}
+  .sig{flex:1}
+  .date{width:45mm}
+
+  @media print{
+    body{background:#fff}
+    .sheet{margin:0; box-shadow:none; border:0; width:auto; min-height:auto; padding:10mm 12mm}
+    a[href]:after{content:""}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header>
+    <div class="deped-logo">LOGO</div>
+    <h1>BASIC EDUCATION ENROLLMENT FORM</h1>
+    <div class="sub">THIS FORM IS NOT FOR SALE.</div>
+    <div class="meta" style="margin-top:6mm">
+      <div class="badge">Revised as of 03/27/2023</div>
+      <div class="badge">ANNEX 1</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Top controls -->
+    <div class="row">
+      <div class="col-6">
+        <label>School Year</label>
+        <input type="text" name="school_year" placeholder="YYYY-YYYY" />
+      </div>
+      <div class="col-6">
+        <label>Grade level to Enroll</label>
+        <input type="text" name="grade_to_enroll" />
+      </div>
+    </div>
+
+    <div class="section-title">INSTRUCTIONS</div>
+    <div class="section">
+      <div class="note">Print legibly all information required in CAPITAL letters. Submit accomplished form to the Person-in-Charge/Registrar/Class Adviser. Use black or blue pen only.</div>
+      <div class="row" style="margin-top:6px">
+        <div class="col-6">
+          <div class="inline">
+            <span>1. With LRN?</span>
+            <label class="chk"><input type="radio" name="has_lrn" value="Yes"> Yes</label>
+            <label class="chk"><input type="radio" name="has_lrn" value="No"> No</label>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="inline">
+            <span>2. Returning (Balik-Aral)</span>
+            <label class="chk"><input type="radio" name="balik_aral" value="Yes"> Yes</label>
+            <label class="chk"><input type="radio" name="balik_aral" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">LEARNER INFORMATION</div>
+    <div class="section">
+      <div class="row">
+        <div class="col-7">
+          <label>PSA Birth Certificate No. (if available upon registration)</label>
+          <input type="text" name="psa_no">
+        </div>
+        <div class="col-5">
+          <label>Learner Reference No. (LRN)</label>
+          <input type="text" name="lrn">
+        </div>
+
+        <div class="col-6">
+          <label>Last Name</label>
+          <input type="text" name="lname">
+        </div>
+        <div class="col-3">
+          <label>First Name</label>
+          <input type="text" name="fname">
+        </div>
+        <div class="col-2">
+          <label>Middle Name</label>
+          <input type="text" name="mname">
+        </div>
+        <div class="col-1">
+          <label>Ext.</label>
+          <input type="text" name="ext" placeholder="Jr., III">
+        </div>
+
+        <div class="col-3">
+          <label>Birthdate (mm/dd/yyyy)</label>
+          <input type="date" name="bdate">
+        </div>
+        <div class="col-2">
+          <label>Sex</label>
+          <select name="sex">
+            <option value=""></option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+        <div class="col-2">
+          <label>Age</label>
+          <input type="number" name="age" min="0">
+        </div>
+        <div class="col-5">
+          <label>Place of Birth (Municipality/City)</label>
+          <input type="text" name="pob">
+        </div>
+
+        <div class="col-4">
+          <label>Mother Tongue</label>
+          <input type="text" name="mother_tongue">
+        </div>
+
+        <div class="col-8">
+          <label>Belonging to any Indigenous Peoples (IP) Community/Indigenous Cultural Community</label>
+          <div class="inline">
+            <label class="chk"><input type="radio" name="ip_member" value="Yes"> Yes</label>
+            <label class="chk"><input type="radio" name="ip_member" value="No"> No</label>
+            <input type="text" name="ip_specify" placeholder="If Yes, please specify" style="flex:1; min-width:180px">
+          </div>
+        </div>
+
+        <div class="col-4">
+          <label>Is your family a beneficiary of 4Ps?</label>
+          <div class="inline">
+            <label class="chk"><input type="radio" name="is_4ps" value="Yes"> Yes</label>
+            <label class="chk"><input type="radio" name="is_4ps" value="No"> No</label>
+          </div>
+          <input type="text" name="hhid" placeholder="If Yes, write the 4Ps Household ID Number below" />
+        </div>
+      </div>
+
+      <div class="muted-box" style="margin-top:8px">
+        <div class="inline" style="margin-bottom:6px">
+          <strong>Is the child a Learner with Disability?</strong>
+          <label class="chk"><input type="radio" name="lwd" value="Yes"> Yes</label>
+          <label class="chk"><input type="radio" name="lwd" value="No"> No</label>
+        </div>
+        <div class="note" style="margin-bottom:6px">If Yes, specify the type of disability (check all that apply):</div>
+        <div class="row">
+          <div class="col-3">
+            <label class="chk"><input type="checkbox" name="disab_vi"> Visual Impairment</label>
+            <div class="inline" style="margin-left:20px">
+              <label class="chk"><input type="checkbox" name="disab_blind"> a. blind</label>
+              <label class="chk"><input type="checkbox" name="disab_lowvision"> b. low vision</label>
+            </div>
+            <label class="chk"><input type="checkbox" name="disab_multiple"> Multiple Disorder</label>
+          </div>
+          <div class="col-3">
+            <label class="chk"><input type="checkbox" name="disab_hi"> Hearing Impairment</label>
+            <label class="chk"><input type="checkbox" name="disab_asd"> Autism Spectrum Disorder</label>
+            <label class="chk"><input type="checkbox" name="disab_sld"> Speech/Language Disorder</label>
+          </div>
+          <div class="col-3">
+            <label class="chk"><input type="checkbox" name="disab_ld"> Learning Disability</label>
+            <label class="chk"><input type="checkbox" name="disab_ebd"> Emotional-Behavioral Disorder</label>
+            <label class="chk"><input type="checkbox" name="disab_cerebral"> Cerebral Palsy</label>
+          </div>
+          <div class="col-3">
+            <label class="chk"><input type="checkbox" name="disab_id"> Intellectual Disability</label>
+            <label class="chk"><input type="checkbox" name="disab_oph"> Orthopedic/Physical Handicap</label>
+            <label class="chk"><input type="checkbox" name="disab_chronic"> Special Health Problem/ Chronic Disease</label>
+            <div class="inline" style="margin-left:20px">
+              <label class="chk"><input type="checkbox" name="disab_cancer"> a. Cancer</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Addresses -->
+      <div class="section" style="border:0; padding:0; margin-top:8px">
+        <div class="section-title">Current Address</div>
+        <div class="section" style="margin-bottom:8px">
+          <div class="row">
+            <div class="col-2"><label>House No.</label><input type="text" name="cur_house"></div>
+            <div class="col-4"><label>Sitio/Street Name</label><input type="text" name="cur_street"></div>
+            <div class="col-3"><label>Barangay</label><input type="text" name="cur_brgy"></div>
+            <div class="col-3"><label>Municipality/City</label><input type="text" name="cur_city"></div>
+            <div class="col-3"><label>Province</label><input type="text" name="cur_prov"></div>
+            <div class="col-3"><label>Country</label><input type="text" name="cur_country"></div>
+            <div class="col-3"><label>Zip Code</label><input type="text" name="cur_zip"></div>
+          </div>
+        </div>
+
+        <div class="inline" style="margin:2px 0 6px">
+          <strong>Permanent Address</strong>
+          <span class="inline" style="margin-left:10px">Same with your Current Address?
+            <label class="chk"><input type="radio" name="same_addr" value="Yes"> Yes</label>
+            <label class="chk"><input type="radio" name="same_addr" value="No"> No</label>
+          </span>
+        </div>
+
+        <div class="section">
+          <div class="row">
+            <div class="col-3"><label>House No./Street</label><input type="text" name="per_house"></div>
+            <div class="col-4"><label>Street Name</label><input type="text" name="per_street"></div>
+            <div class="col-3"><label>Barangay</label><input type="text" name="per_brgy"></div>
+            <div class="col-3"><label>Municipality/City</label><input type="text" name="per_city"></div>
+            <div class="col-3"><label>Province</label><input type="text" name="per_prov"></div>
+            <div class="col-3"><label>Country</label><input type="text" name="per_country"></div>
+            <div class="col-3"><label>Zip Code</label><input type="text" name="per_zip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">PARENT’S/GUARDIAN’S INFORMATION</div>
+    <div class="section">
+      <div class="row">
+        <div class="col-3"><label>Father’s Name — Last Name</label><input type="text" name="father_l"></div>
+        <div class="col-3"><label>First Name</label><input type="text" name="father_f"></div>
+        <div class="col-3"><label>Middle Name</label><input type="text" name="father_m"></div>
+        <div class="col-3"><label>Contact Number</label><input type="tel" name="father_contact"></div>
+
+        <div class="col-3"><label>Mother’s Maiden Name — Last Name</label><input type="text" name="mother_l"></div>
+        <div class="col-3"><label>First Name</label><input type="text" name="mother_f"></div>
+        <div class="col-3"><label>Middle Name</label><input type="text" name="mother_m"></div>
+        <div class="col-3"><label>Contact Number</label><input type="tel" name="mother_contact"></div>
+
+        <div class="col-3"><label>Legal Guardian’s Name — Last Name</label><input type="text" name="guardian_l"></div>
+        <div class="col-3"><label>First Name</label><input type="text" name="guardian_f"></div>
+        <div class="col-3"><label>Middle Name</label><input type="text" name="guardian_m"></div>
+        <div class="col-3"><label>Contact Number</label><input type="tel" name="guardian_contact"></div>
+      </div>
+    </div>
+
+    <div class="section-title">For Returning Learner (Balik-Aral) and Those Who will Transfer/Move In</div>
+    <div class="section">
+      <div class="row">
+        <div class="col-6">
+          <label>Last Grade Level Completed</label>
+          <input type="text" name="last_grade_completed">
+        </div>
+        <div class="col-6">
+          <label>Last School Year Completed</label>
+          <input type="text" name="last_sy_completed">
+        </div>
+        <div class="col-9">
+          <label>Last School Attended</label>
+          <input type="text" name="last_school">
+        </div>
+        <div class="col-3">
+          <label>School ID</label>
+          <input type="text" name="last_school_id">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">For Learners in Senior High School</div>
+    <div class="section">
+      <div class="row">
+        <div class="col-4">
+          <label>Semester</label>
+          <div class="inline">
+            <label class="chk"><input type="radio" name="semester" value="1st"> 1st</label>
+            <label class="chk"><input type="radio" name="semester" value="2nd"> 2nd</label>
+          </div>
+        </div>
+        <div class="col-4">
+          <label>Track</label>
+          <input type="text" name="track">
+        </div>
+        <div class="col-4">
+          <label>Strand</label>
+          <input type="text" name="strand">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <label>If school will implement other distance learning modalities aside from face-to-face instruction, what would you prefer for your child? Choose all that apply:</label>
+      <div class="row" style="margin-top:4px">
+        <div class="col-4">
+          <label class="chk"><input type="checkbox" name="mod_print"> Modular (Print)</label>
+          <label class="chk"><input type="checkbox" name="mod_digital"> Modular (Digital)</label>
+        </div>
+        <div class="col-4">
+          <label class="chk"><input type="checkbox" name="online"> Online</label>
+          <label class="chk"><input type="checkbox" name="edtv"> Educational Television</label>
+        </div>
+        <div class="col-4">
+          <label class="chk"><input type="checkbox" name="rbi"> Radio-Based Instruction</label>
+          <label class="chk"><input type="checkbox" name="homeschool"> Homeschooling</label>
+        </div>
+        <div class="col-12">
+          <label class="chk"><input type="checkbox" name="blended"> Blended</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:6mm; text-align:justify">
+      I hereby certify that the above information given are true and correct to the best of my knowledge and I allow the Department of Education to use my child’s details to create and/or update his/her learner profile in the Learner Information System. The information herein shall be treated as confidential in compliance with the Data Privacy Act of 2012.
+    </div>
+
+    <div class="foot">
+      <div class="sig">
+        <div class="line"></div>
+        <div class="note" style="text-align:center">Signature Over Printed Name of Parent/Guardian</div>
+      </div>
+      <div class="date">
+        <div class="line"></div>
+        <div class="note" style="text-align:center">Date</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

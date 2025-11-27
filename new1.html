@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Application</title>
+<style>
+:root {
+  --green1: #006400;
+  --green2: #388e3c;
+  --soft-green: #e8f5e8;
+}
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f5;
+  margin: 0;
+  padding: 40px 10px;
+}
+.form-wrapper {
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+p.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+.section-header {
+  background: linear-gradient(135deg, var(--green1), var(--green2));
+  color: #fff;
+  padding: 14px 18px;
+  font-weight: 700;
+  border-radius: 8px;
+  margin: 30px 0 20px;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+}
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+input:focus, select:focus {
+  border-color: var(--green1);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,100,0,0.1);
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 800px) {
+  .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+button {
+  border: none;
+  background: linear-gradient(135deg, var(--green2), var(--green1));
+  color: white;
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+.reset-btn {
+  background: linear-gradient(135deg, #757575, #616161);
+}
+.success-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.success-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 50px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  animation: pop 0.3s ease;
+}
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.success-check {
+  font-size: 70px;
+  color: var(--green2);
+  animation: bounce 0.6s ease;
+}
+@keyframes bounce {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+<div class="form-wrapper">
+  <h1>Admission Application</h1>
+  <p class="subtitle">Please fill out the form completely to apply for admission.</p>
+
+  <form id="admissionForm">
+    <!-- A. Grade Level and School Information -->
+    <div class="section-header">A. GRADE LEVEL AND SCHOOL INFORMATION</div>
+    <div class="grid grid-4">
+      <div>
+        <label>School Year *</label>
+        <input type="text" name="schoolYear" value="2024-2025" readonly>
+      </div>
+      <div>
+        <label>LRN (if any)</label>
+        <input type="text" name="lrn">
+      </div>
+      <div>
+        <label>Returning (Balik-Aral)</label>
+        <select name="returning">
+          <option>No</option>
+          <option>Yes</option>
+        </select>
+      </div>
+      <div>
+        <label>Grade Level to Enroll *</label>
+        <input type="text" name="gradeLevel" placeholder="e.g., Grade 1" required>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      <div>
+        <label>Last Grade Level Completed</label>
+        <input type="text" name="lastGrade">
+      </div>
+      <div>
+        <label>Last School Year Completed</label>
+        <input type="text" name="lastSY">
+      </div>
+      <div>
+        <label>Last School Attended</label>
+        <input type="text" name="lastSchool">
+      </div>
+      <div>
+        <label>School Type</label>
+        <select name="schoolType">
+          <option>PUBLIC</option>
+          <option>PRIVATE</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div>
+        <label>School to Enroll In</label>
+        <input type="text" name="schoolName" value="Sorsogon Pilot Elementary School" readonly>
+      </div>
+      <div>
+        <label>School ID</label>
+        <input type="text" name="schoolID" value="114581" readonly>
+      </div>
+      <div>
+        <label>School Address</label>
+        <input type="text" name="schoolAddress" value="De Vera St, Sorsogon City, 4700 Sorsogon" readonly>
+      </div>
+    </div>
+
+    <!-- B. Student Information -->
+    <div class="section-header">B. STUDENT INFORMATION</div>
+    <div class="grid grid-4">
+      <div>
+        <label>PSA Birth Certificate No.</label>
+        <input type="text" name="psaNo">
+      </div>
+      <div>
+        <label>LRN (Learner Ref. No.)</label>
+        <input type="text" name="studentLRN">
+      </div>
+      <div>
+        <label>Upload Student Photo</label>
+        <input type="file" accept="image/*" name="photo">
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      <div>
+        <label>Last Name *</label>
+        <input type="text" id="lastName" name="lastName" required>
+      </div>
+      <div>
+        <label>First Name *</label>
+        <input type="text" id="firstName" name="firstName" required>
+      </div>
+      <div>
+        <label>Middle Name</label>
+        <input type="text" id="middleName" name="middleName">
+      </div>
+      <div>
+        <label>Suffix</label>
+        <input type="text" id="suffix" name="suffix">
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div>
+        <label>Birthday *</label>
+        <input type="date" id="birthDate" name="birthDate" required>
+      </div>
+      <div>
+        <label>Age</label>
+        <input type="number" id="age" name="age" readonly>
+      </div>
+      <div>
+        <label>Sex *</label>
+        <select name="sex" required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div>
+        <label>Mother Tongue</label>
+        <input type="text" name="motherTongue">
+      </div>
+      <div>
+        <label>Religion</label>
+        <input type="text" name="religion">
+      </div>
+    </div>
+
+    <!-- C. Student Address -->
+    <div class="section-header">C. STUDENT ADDRESS</div>
+    <div class="grid grid-4">
+      <div>
+        <label>Province *</label>
+        <select id="province" required>
+          <option value="">Select Province</option>
+        </select>
+      </div>
+      <div>
+        <label>City / Municipality *</label>
+        <select id="city" required>
+          <option value="">Select City</option>
+        </select>
+      </div>
+      <div>
+        <label>Barangay *</label>
+        <select id="barangay" required>
+          <option value="">Select Barangay</option>
+        </select>
+      </div>
+      <div>
+        <label>House No. & Street *</label>
+        <input type="text" id="address" required>
+      </div>
+    </div>
+    <div>
+      <label>Region *</label>
+      <select id="region" required>
+        <option value="">Select Region</option>
+        <option value="Region V - Bicol Region">Region V - Bicol Region</option>
+      </select>
+    </div>
+
+    <!-- D. Parent / Guardian Information -->
+    <div class="section-header">D. PARENT / GUARDIAN INFORMATION</div>
+    <div class="grid grid-3">
+      <div>
+        <label>Father's Full Name</label>
+        <input type="text" name="fatherName">
+      </div>
+      <div>
+        <label>Mother's Full Name</label>
+        <input type="text" name="motherName">
+      </div>
+      <div>
+        <label>Guardian's Full Name</label>
+        <input type="text" name="guardianName">
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div>
+        <label>Father's Contact</label>
+        <input type="tel" name="fatherContact">
+      </div>
+      <div>
+        <label>Mother's Contact</label>
+        <input type="tel" name="motherContact">
+      </div>
+      <div>
+        <label>Guardian's Contact</label>
+        <input type="tel" name="guardianContact">
+      </div>
+    </div>
+
+    <!-- E. Required Documents -->
+    <div class="section-header">E. REQUIRED DOCUMENTS</div>
+    <div>
+      <label>Upload Required Documents (Transcript, Birth Cert, ID) *</label>
+      <input type="file" multiple required accept=".pdf,.jpg,.png,.doc,.docx">
+    </div>
+
+    <div class="button-group">
+      <button type="submit">Submit Application</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+  </form>
+</div>
+
+<!-- ✅ Success Popup -->
+<div class="success-popup" id="successPopup">
+  <div class="success-box">
+    <div class="success-check">✅</div>
+    <h2>Application Submitted Successfully!</h2>
+    <p>Thank you for applying. Your information has been received.</p>
+    <button onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+<script>
+// ✅ Auto Compute Age
+document.getElementById('birthDate').addEventListener('change', function() {
+  const birthDate = new Date(this.value);
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+  document.getElementById('age').value = age >= 0 ? age : '';
+});
+
+// ✅ Address Dropdown via PSGC API
+const provinceEl = document.getElementById('province');
+const cityEl = document.getElementById('city');
+const brgyEl = document.getElementById('barangay');
+
+function resetSelect(el, placeholder) {
+  el.innerHTML = `<option value="">${placeholder}</option>`;
+}
+
+// Load Provinces
+fetch('https://psgc.cloud/api/provinces')
+  .then(res => res.json())
+  .then(data => {
+    data.sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
+      const opt=document.createElement('option');
+      opt.value=p.code; opt.textContent=p.name;
+      provinceEl.appendChild(opt);
+    });
+  });
+
+provinceEl.addEventListener('change', ()=>{
+  const provCode=provinceEl.value;
+  resetSelect(cityEl,'Select City');
+  resetSelect(brgyEl,'Select Barangay');
+  if(!provCode) return;
+  fetch(`https://psgc.cloud/api/provinces/${provCode}/cities-municipalities`)
+    .then(res=>res.json())
+    .then(data=>{
+      data.sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{
+        const opt=document.createElement('option');
+        opt.value=c.code; opt.textContent=c.name;
+        cityEl.appendChild(opt);
+      });
+    });
+});
+
+cityEl.addEventListener('change', ()=>{
+  const cityCode=cityEl.value;
+  resetSelect(brgyEl,'Select Barangay');
+  if(!cityCode) return;
+  fetch(`https://psgc.cloud/api/cities-municipalities/${cityCode}/barangays`)
+    .then(res=>res.json())
+    .then(data=>{
+      data.sort((a,b)=>a.name.localeCompare(b.name)).forEach(b=>{
+        const opt=document.createElement('option');
+        opt.value=b.name; opt.textContent=b.name;
+        brgyEl.appendChild(opt);
+      });
+    });
+});
+
+// ✅ Form Submit Animation
+document.getElementById('admissionForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('successPopup').style.display='flex';
+  this.reset();
+});
+function closeSuccess(){
+  document.getElementById('successPopup').style.display='none';
+}
+</script>
+</body>
+</html>
