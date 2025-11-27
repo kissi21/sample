@@ -6889,7 +6889,7 @@ Database Technology College, Inc.</textarea>
           
           const response = await fetch(url);
           const result = await response.json();
-          const students = result.data || [];
+          let students = Array.isArray(result) ? result : (result.data || []);
           
           let filteredStudents = students;
           
@@ -6933,7 +6933,7 @@ Database Technology College, Inc.</textarea>
         try {
           const response = await fetch(`backend/get_students.php?status=archived`);
           const result = await response.json();
-          const students = result.data || [];
+          let students = Array.isArray(result) ? result : (result.data || []);
           
           if (students.length === 0) {
             tbody.innerHTML = `<tr><td colspan="6" class="archive-empty">No archived students found.</td></tr>`;
