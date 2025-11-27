@@ -3643,10 +3643,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="admin-sidebar">
 <h2 style="display:flex;align-items:center;gap:8px;margin-bottom:40px;color:#fff;font-size:18px;"><i class="fas fa-school"></i> SCHOOL</h2>
 <ul>
-<li><a class="active" href="#" onclick="showAdminSection('admin-overview')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-<li><a href="#" onclick="showAdminSection('admin-students')"><i class="fas fa-users"></i> Students</a></li>
-<li><a href="#" onclick="showAdminSection('admin-applications')"><i class="fas fa-file-alt"></i> Applications</a></li>
-<li><a href="#" onclick="showAdminSection('admin-archive')"><i class="fas fa-archive"></i> Archive</a></li>
+<li><a class="active" href="#" onclick="(async()=>await showAdminSection('admin-overview'))()"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-students'))()"><i class="fas fa-users"></i> Students</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-applications'))()"><i class="fas fa-file-alt"></i> Applications</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-archive'))()"><i class="fas fa-archive"></i> Archive</a></li>
 <li><a href="#" onclick="showAdminSection('admin-settings')"><i class="fas fa-cog"></i> Settings</a></li>
 <li style="margin-top:auto;"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
 </ul>
@@ -5788,8 +5788,8 @@ Database Technology College, Inc.</textarea>
         if (targetSection) {
           targetSection.classList.add('active');
           if (pageId === 'admin-dashboard') {
-            setTimeout(() => {
-              showAdminSection('admin-overview');
+            setTimeout(async () => {
+              await showAdminSection('admin-overview');
             }, 50);
           } else if (pageId === 'student-dashboard') {
             setTimeout(() => {
@@ -5849,12 +5849,12 @@ Database Technology College, Inc.</textarea>
           
           if (userRole === 'admin') {
             showPage('admin-dashboard');
-            setTimeout(() => showAdminSection('admin-overview'), 100);
+            setTimeout(async () => await showAdminSection('admin-overview'), 100);
           } else if (userRole === 'student') {
             showPage('student-dashboard');
           } else if (userRole === 'registrar') {
             showPage('admin-dashboard');
-            setTimeout(() => showAdminSection('admin-students'), 100);
+            setTimeout(async () => await showAdminSection('admin-students'), 100);
           }
           return true;
         }

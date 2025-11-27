@@ -1,0 +1,157 @@
+[Intervention] Slow network is detected. See <URL> for more details. Fallback font will be used while loading: <URL>
+VM24002:8 [Coframe] Replit Enterprise watcher loaded
+17The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+17The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+17The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+sample:1  The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+sample:1  The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+sample:1  The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+123Tracking Prevention blocked access to storage for <URL>.
+66134827270b1080.js:2 
+      /////////////////////
+   ///////////////////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////        Curious and driven?
+  ///////////////@@@@@@@///////        Work with us!
+  ///////////////@@@@@@@///////
+  ///////////////@@@@@@@///////        https://join.replit.com/hack.with.us
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@#//////////////
+   ///////////////////////////
+      /////////////////////
+      
+66134827270b1080.js:2 Download the Apollo DevTools for a better development experience: https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm
+66134827270b1080.js:2 [LaunchDarkly] LaunchDarkly client initialized
+sample:1 Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner.
+12Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+ed1e693c96a75807.js:2  Unrecognized feature: 'ambient-light-sensor'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'battery'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'execution-while-not-rendered'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'execution-while-out-of-viewport'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'layout-animations'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'legacy-image-formats'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'navigation-override'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'oversized-images'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'publickey-credentials'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'speaker-selection'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'unoptimized-images'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'unsized-media'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'pointer-lock'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Allow attribute will take precedence over 'allowfullscreen'.
+z @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Allow attribute will take precedence over 'allowpaymentrequest'.
+z @ ed1e693c96a75807.js:2
+r.stripe.com/b:1   Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+r.stripe.com/b:1   Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+48f324d39e922734.js:2  WebSocket connection to 'wss://eval.pike.platform.replit.com/wsv2/v2.public.Q2dZSTgvYWV5UVlTQmdpU2s1L0pCaUlFY0dsclpUQUFPcmtCQ2lSaVptVTNZalUyT0Mxa1ptWTFMVFJpWWpZdE9UbGhZaTB3WWpReVlXRmhNamsxTldNU0EyNXBlQm9XY21Wd2JHbDBMWEpsY0d3dFptbHNaWE10Y0dsclpTSUdjMkZ0Y0d4bEtnOWpiR0Z5YVdSaFpITm9ZVzVsTlRoQ1Rnb1hjbVZ3YkdsMExYSmxjR3d0WW14dlkydHpMWEJwYTJVU0ZYSmxjR3hwZEMxeVpYQnNMVzFsZEdFdGNHbHJaUm9jY21Wd2JHbDBMVzFoY21kaGNtbHVaUzFpYkc5amEzTXRjR2xyWlVvSENQN0kvQmNRQVZBQWVBQlNKQWdCRUlDQWdJQUlHUUFBQUFBQUFQQS9JUUFBQUFBQUFQQS9LSUNBZ0lBSU1BRTRBR0FBYWhZSS9zajhGeElQWTJ4aGNtbGtZV1J6YUdGdVpUVTRnZ0VDS2dDYUFRb0tDREF1TUM0eU1qQTFvQUVBePafRtb2ShwTz5Ww2c-QADk5wQayPWitu8A89FQK9sHLaJZlgI05tYVFO8vy0IdXRbcB4pJlmuJqL3-MztNvDQ.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED
+(anonymous) @ 48f324d39e922734.js:2
+48f324d39e922734.js:2  WebSocket connection to 'wss://eval.pike.platform.replit.com/wsv2/v2.public.Q2dZSTgvYWV5UVlTQmdpU2s1L0pCaUlFY0dsclpUQUFPcmtCQ2lSaVptVTNZalUyT0Mxa1ptWTFMVFJpWWpZdE9UbGhZaTB3WWpReVlXRmhNamsxTldNU0EyNXBlQm9XY21Wd2JHbDBMWEpsY0d3dFptbHNaWE10Y0dsclpTSUdjMkZ0Y0d4bEtnOWpiR0Z5YVdSaFpITm9ZVzVsTlRoQ1Rnb1hjbVZ3YkdsMExYSmxjR3d0WW14dlkydHpMWEJwYTJVU0ZYSmxjR3hwZEMxeVpYQnNMVzFsZEdFdGNHbHJaUm9jY21Wd2JHbDBMVzFoY21kaGNtbHVaUzFpYkc5amEzTXRjR2xyWlVvSENQN0kvQmNRQVZBQWVBQlNKQWdCRUlDQWdJQUlHUUFBQUFBQUFQQS9JUUFBQUFBQUFQQS9LSUNBZ0lBSU1BRTRBR0FBYWhZSS9zajhGeElQWTJ4aGNtbGtZV1J6YUdGdVpUVTRnZ0VDS2dDYUFRb0tDREF1TUM0eU1qQTFvQUVBePafRtb2ShwTz5Ww2c-QADk5wQayPWitu8A89FQK9sHLaJZlgI05tYVFO8vy0IdXRbcB4pJlmuJqL3-MztNvDQ.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: WebSocket is closed before the connection is established.
+cleanupSocket @ 48f324d39e922734.js:2
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'ambient-light-sensor'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'battery'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'execution-while-not-rendered'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'execution-while-out-of-viewport'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'layout-animations'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'legacy-image-formats'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'navigation-override'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'oversized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'publickey-credentials'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'speaker-selection'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'unoptimized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Unrecognized feature: 'unsized-media'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Allow attribute will take precedence over 'allowfullscreen'.
+workspace_iframe.html?initialPath=%2F&id=%3Areo%3A:32  Allow attribute will take precedence over 'allowpaymentrequest'.
+493906885_1158041586337182_295188311571365987_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+(index):1  [DOM] Found 2 elements with non-unique id #address: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #age: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #barangay: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #birthDate: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #city: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #email: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #firstName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #lastName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #middleName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #province: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #reSearchInput: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #region: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #suffix: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+  WebSocket connection to 'wss://bfe7b568-dff5-4bb6-99ab-0b42aaa2955c-00-2ydvflzd8jcqz.pike.replit.dev//ws' failed: Error during WebSocket handshake: Unexpected response code: 301
+(anonymous) @ (index):8387
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+493906885_1158041586337182_295188311571365987_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+(index):1  [DOM] Found 2 elements with non-unique id #address: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #age: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #barangay: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #birthDate: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #city: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #email: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #firstName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #lastName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #middleName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #province: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #reSearchInput: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #region: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #suffix: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+  WebSocket connection to 'wss://bfe7b568-dff5-4bb6-99ab-0b42aaa2955c-00-2ydvflzd8jcqz.pike.replit.dev//ws' failed: Error during WebSocket handshake: Unexpected response code: 301
+(anonymous) @ (index):8386
+493906885_1158041586337182_295188311571365987_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+(index):1  [DOM] Found 2 elements with non-unique id #address: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #age: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #barangay: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #birthDate: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #city: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #email: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #firstName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 3 elements with non-unique id #lastName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #middleName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #province: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #reSearchInput: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #region: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+(index):1  [DOM] Found 2 elements with non-unique id #suffix: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) %o %o
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+  WebSocket connection to 'wss://bfe7b568-dff5-4bb6-99ab-0b42aaa2955c-00-2ydvflzd8jcqz.pike.replit.dev//ws' failed: Error during WebSocket handshake: Unexpected response code: 301
+(anonymous) @ (index):8386
+bfe7b568-dff5-4bb6-99ab-0b42aaa2955c-00-2ydvflzd8jcqz.pike.replit.dev/backend/get_students.php?status=archived:1   Failed to load resource: the server responded with a status of 502 (Bad Gateway)
+injected.js:37 Student management module initialized.
+(index):1  [DOM] Found 2 elements with non-unique id #address: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"address" name=​"address" required type=​"text">​ <input type=​"text" id=​"address" required>​
+(index):1  [DOM] Found 2 elements with non-unique id #age: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"age" name=​"age" required type=​"number" placeholder=​"Enter your age">​ <input type=​"number" id=​"age" name=​"age" readonly>​
+(index):1  [DOM] Found 2 elements with non-unique id #barangay: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <select id=​"barangay" required>​…​</select>​ <select id=​"barangay" required>​…​</select>​
+(index):1  [DOM] Found 2 elements with non-unique id #birthDate: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"birthDate" name=​"birthDate" required type=​"date">​ <input type=​"date" id=​"birthDate" name=​"birthDate" required>​
+(index):1  [DOM] Found 2 elements with non-unique id #city: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <select id=​"city" required>​…​</select>​ <select id=​"city" required>​…​</select>​
+(index):1  [DOM] Found 2 elements with non-unique id #email: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"email" name=​"email" required type=​"email">​ <input id=​"email" name=​"email" required type=​"email">​
+(index):1  [DOM] Found 3 elements with non-unique id #firstName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"firstName" name=​"firstName" required type=​"text">​ <input id=​"firstName" name=​"firstName" required type=​"text">​ <input type=​"text" id=​"firstName" name=​"firstName" required>​
+(index):1  [DOM] Found 3 elements with non-unique id #lastName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"lastName" name=​"lastName" required type=​"text">​ <input id=​"lastName" name=​"lastName" required type=​"text">​ <input type=​"text" id=​"lastName" name=​"lastName" required>​
+(index):1  [DOM] Found 2 elements with non-unique id #middleName: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"middleName" name=​"middleName" type=​"text">​ <input type=​"text" id=​"middleName" name=​"middleName">​
+(index):1  [DOM] Found 2 elements with non-unique id #province: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <select id=​"province" required>​…​</select>​ <select id=​"province" required>​…​</select>​
+(index):1  [DOM] Found 2 elements with non-unique id #reSearchInput: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"reSearchInput" placeholder=​"Search previous student..." style=​"padding:​8px;​ width:​70%;​ border:​1px solid #ccc;​ border-radius:​6px;​">​ <input id=​"reSearchInput" placeholder=​"Enter name or ID" style=​"flex:​1;​padding:​8px;​border:​1px solid #ccc;​border-radius:​6px;​">​
+(index):1  [DOM] Found 2 elements with non-unique id #region: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <select id=​"region" name=​"region" required>​…​</select>​ <select id=​"region" required>​…​</select>​
+(index):1  [DOM] Found 2 elements with non-unique id #suffix: (More info: https://www.chromium.org/developers/design-documents/create-amazing-password-forms) <input id=​"suffix" name=​"suffix" type=​"text">​ <input type=​"text" id=​"suffix" name=​"suffix">​
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+493906885_1158041586337182_295188311571365987_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+492002150_1142110021263672_7032183115713659648_n.jpg:1   Failed to load resource: the server responded with a status of 403 ()
+(index):8394  WebSocket connection to 'wss://bfe7b568-dff5-4bb6-99ab-0b42aaa2955c-00-2ydvflzd8jcqz.pike.replit.dev//ws' failed: Error during WebSocket handshake: Unexpected response code: 301
+(anonymous) @ (index):8394
+injected.js:37 Applications loaded: Array(1)
+injected.js:37 Applications loaded: Array(1)
