@@ -1,11 +1,11 @@
 <?php
 session_start();
-include_once 'config.php';
+require_once __DIR__ . '/config.php';
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   http_response_code(405);
-  echo json_encode(['status'=>'error', 'msg'=>'Invalid method']);
+  echo json_encode(['success' => false, 'error' => 'Invalid method']);
   exit;
 }
 
@@ -13,7 +13,7 @@ $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
 
 if ($username === '' || $password === '') {
-  echo json_encode(['status'=>'error','msg'=>'Missing credentials']);
+  echo json_encode(['success' => false, 'error' => 'Missing credentials']);
   exit;
 }
 
@@ -23,7 +23,7 @@ try {
     $user = $stmt->fetch();
 
     if (!$user) {
-      echo json_encode(['status'=>'invalid','msg'=>'Invalid username or password']);
+      echo json_encode(['success' => false, 'error' => 'Invalid username or password']);
       exit;
     }
 
@@ -33,11 +33,18 @@ try {
       $_SESSION['username'] = $user['username'];
       $_SESSION['fullname'] = $user['fullname'];
       $_SESSION['role'] = $user['role'];
-      echo json_encode(['status'=>'success', 'role'=>$user['role']]);
+      echo json_encode([
+        'success' => true,
+        'id' => $user['id'],
+        'username' => $user['username'],
+        'fullname' => $user['fullname'],
+        'role' => $user['role']
+      ]);
     } else {
-      echo json_encode(['status'=>'invalid','msg'=>'Invalid username or password']);
+      echo json_encode(['success' => false, 'error' => 'Invalid username or password']);
     }
 } catch(PDOException $e) {
-    echo json_encode(['status'=>'error','msg'=>'Database error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => 'Database error']);
 }
 ?>
+
