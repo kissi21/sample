@@ -2538,7 +2538,10 @@
 </li>
 <li id="loginLink"><a onclick="showPage('login')">Login</a></li>
 <li id="adminDashboardLink" style="display:none;">
-<a href="allstudents.html">Overview</a>
+<a onclick="showPage('admin-dashboard')">Admin</a>
+</li>
+<li id="studentDashboardLink" style="display:none;">
+<a onclick="showPage('student-dashboard')">My Subjects</a>
 </li>
 </ul>
 </nav>
