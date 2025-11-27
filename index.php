@@ -6856,6 +6856,7 @@ Database Technology College, Inc.</textarea>
         document.getElementById('adminDashboardLink').style.display = 'block';
         document.querySelector('.navbar').style.display = 'none';
         showPage('admin-dashboard');
+        this.initializeCharts();
         this.loadStudentsTable();
         this.loadCoursesTable();
         this.loadApplicationsTable();
@@ -6869,80 +6870,87 @@ Database Technology College, Inc.</textarea>
         document.querySelector('.navbar').style.display = 'block';
         showPage('home');
       }
-      loadStudentsTable(programFilter = 'all', searchTerm = '') {
+      async loadStudentsTable(programFilter = 'all', searchTerm = '') {
         const tbody = document.getElementById('students-tbody');
         if (!tbody) return;
         
-        // Filter students by program if specified
-        let filteredStudents = programFilter === 'all' 
-          ? this.students 
-          : this.students.filter(student => student.program.toUpperCase().includes(programFilter.toUpperCase()));
-        
-        // Filter students by search term if specified
-        if (searchTerm) {
-          const lowerSearchTerm = searchTerm.toLowerCase();
-          filteredStudents = filteredStudents.filter(student => 
-            student.firstName.toLowerCase().includes(lowerSearchTerm) ||
-            student.lastName.toLowerCase().includes(lowerSearchTerm) ||
-            student.email.toLowerCase().includes(lowerSearchTerm)
-          );
+        try {
+          let url = 'backend/get_students.php?status=all';
+          if (programFilter !== 'all') {
+            url += `&program=${encodeURIComponent(programFilter)}`;
+          }
+          
+          const response = await fetch(url);
+          const result = await response.json();
+          const students = result.data || [];
+          
+          let filteredStudents = students;
+          
+          if (searchTerm) {
+            const lowerSearchTerm = searchTerm.toLowerCase();
+            filteredStudents = filteredStudents.filter(student => 
+              (student.firstName || '').toLowerCase().includes(lowerSearchTerm) ||
+              (student.lastName || '').toLowerCase().includes(lowerSearchTerm) ||
+              (student.email || '').toLowerCase().includes(lowerSearchTerm)
+            );
+          }
+          
+          if (filteredStudents.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="no-results">No students found.</td></tr>';
+            return;
+          }
+          
+          tbody.innerHTML = filteredStudents.map((student, index) => `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${student.firstName} ${student.lastName}</td>
+              <td>${student.strand || 'N/A'}</td>
+              <td>${student.year_level || 'N/A'}</td>
+              <td><span class="status-badge status-${(student.enrollment_status || 'pending').toLowerCase()}">${student.enrollment_status || 'pending'}</span></td>
+              <td>
+                <button class="action-btn edit-btn" onclick="adminPanel.showEditStudentModal(${student.id})">Edit</button>
+                <button class="action-btn view-btn" onclick="adminPanel.viewStudent(${student.id})">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        } catch(error) {
+          tbody.innerHTML = '<tr><td colspan="6" class="no-results">Error loading students.</td></tr>';
         }
-        
-        if (filteredStudents.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="no-results">No students found matching your search criteria.</td></tr>';
-          return;
-        }
-        
-        tbody.innerHTML = filteredStudents.map((student, index) => `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${student.firstName} ${student.lastName}</td>
-            <td>${student.program}</td>
-            <td>Grade ${student.year}</td>
-            <td><span class="status-badge status-${student.status.toLowerCase()}">${student.status}</span></td>
-            <td>
-              <button class="action-btn edit-btn" onclick="adminPanel.showEditStudentModal(${student.id})">Edit</button>
-              <button class="action-btn view-btn" onclick="adminPanel.viewStudent(${student.id})">
-                <i class="fas fa-eye"></i>
-              </button>
-            </td>
-          </tr>
-        `).join('');
       }
-      loadArchivedStudentsTable(category = 'graduated') {
+      async loadArchivedStudentsTable(category = 'graduated') {
         const tbody = document.getElementById('archive-students-tbody');
         if (!tbody) return;
         
-        // Filter archived students by category
-        const filteredStudents = this.archivedStudents.filter(student => student.status === category);
-        
-        if (filteredStudents.length === 0) {
-          tbody.innerHTML = `
+        try {
+          const response = await fetch(`backend/get_students.php?status=archived`);
+          const result = await response.json();
+          const students = result.data || [];
+          
+          if (students.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="archive-empty">No archived students found.</td></tr>`;
+            return;
+          }
+          
+          tbody.innerHTML = students.map((student, index) => `
             <tr>
-              <td colspan="6" class="archive-empty">
-                No ${category.replace('-', ' ')} students found.
+              <td>${index + 1}</td>
+              <td>${student.firstName} ${student.lastName}</td>
+              <td>${student.strand || 'N/A'}</td>
+              <td>${student.year_level || 'N/A'}</td>
+              <td><span class="status-badge status-${(student.enrollment_status || 'archived').toLowerCase()}">${student.enrollment_status || 'archived'}</span></td>
+              <td>
+                <button class="action-btn edit-btn" onclick="adminPanel.showEditStudentModal(${student.id})">Edit</button>
+                <button class="action-btn view-btn" onclick="adminPanel.viewStudent(${student.id})">
+                  <i class="fas fa-eye"></i>
+                </button>
               </td>
             </tr>
-          `;
-          return;
+          `).join('');
+        } catch(error) {
+          tbody.innerHTML = '<tr><td colspan="6" class="archive-empty">Error loading archived students.</td></tr>';
         }
-        
-       tbody.innerHTML = filteredStudents.map((student, index) => `
-  <tr>
-    <td>${index + 1}</td>
-    <td>${student.firstName} ${student.lastName}</td>
-    <td>${student.program}</td>
-    <td>Grade ${student.year}</td>
-    <td><span class="status-badge status-${student.status.toLowerCase()}">${student.status}</span></td>
-    <td>
-      <button class="action-btn edit-btn" onclick="adminPanel.showEditStudentModal(${student.id})">Edit</button>
-      <button class="action-btn view-btn" onclick="adminPanel.viewStudent(${student.id})">
-        <i class="fas fa-eye"></i>
-      </button>
-    </td>
-  </tr>
-`).join('');
-
       }
       loadCoursesTable() {
         const tbody = document.getElementById('courses-tbody');
@@ -7677,95 +7685,116 @@ Database Technology College, Inc.</textarea>
         this.loadStudentsTable(currentProgramFilter);
       }
       
-      // New method to initialize charts
-      initializeCharts() {
-        // Destroy existing charts if they exist
-        if (this.charts.strand) this.charts.strand.destroy();
-        if (this.charts.barangay) this.charts.barangay.destroy();
-        if (this.charts.gender) this.charts.gender.destroy();
-        
-        // Initialize strand chart
-        const strandChartEl = document.getElementById('strandChart');
-        if (strandChartEl) {
-          const strandCtx = strandChartEl.getContext('2d');
-          const strandData = this.getStrandData();
-          this.charts.strand = new Chart(strandCtx, {
-            type: 'bar',
-            data: {
-              labels: strandData.labels,
-              datasets: [{
-                label: 'Number of Students',
-                data: strandData.values,
-                backgroundColor: 'rgba(5, 103, 49, 0.7)',
-                borderColor: 'rgba(5, 103, 49, 1)',
-                borderWidth: 2
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                y: { beginAtZero: true, ticks: { precision: 0 } }
+      // New method to initialize charts with database data
+      async initializeCharts() {
+        try {
+          const response = await fetch('backend/get_dashboard_stats.php');
+          const data = await response.json();
+          
+          if (!data.success) {
+            console.error('Failed to load dashboard stats');
+            return;
+          }
+          
+          // Destroy existing charts
+          if (this.charts.strand) this.charts.strand.destroy();
+          if (this.charts.barangay) this.charts.barangay.destroy();
+          if (this.charts.gender) this.charts.gender.destroy();
+          
+          // Process strand data
+          const strandLabels = data.strands.map(s => s.strand || 'Unknown');
+          const strandValues = data.strands.map(s => s.count);
+          
+          // Initialize strand chart
+          const strandChartEl = document.getElementById('strandChart');
+          if (strandChartEl) {
+            const strandCtx = strandChartEl.getContext('2d');
+            this.charts.strand = new Chart(strandCtx, {
+              type: 'bar',
+              data: {
+                labels: strandLabels,
+                datasets: [{
+                  label: 'Number of Students',
+                  data: strandValues,
+                  backgroundColor: 'rgba(5, 103, 49, 0.7)',
+                  borderColor: 'rgba(5, 103, 49, 1)',
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  y: { beginAtZero: true, ticks: { precision: 0 } }
+                }
               }
-            }
-          });
-        }
-        
-        // Initialize barangay chart
-        const barangayChartEl = document.getElementById('barangayChart');
-        if (barangayChartEl) {
-          const barangayCtx = barangayChartEl.getContext('2d');
-          const barangayData = this.getBarangayData();
-          this.charts.barangay = new Chart(barangayCtx, {
-            type: 'doughnut',
-            data: {
-              labels: barangayData.labels,
-              datasets: [{
-                data: barangayData.values,
-                backgroundColor: [
-                  'rgba(5, 103, 49, 0.8)',
-                  'rgba(46, 125, 50, 0.8)',
-                  'rgba(67, 160, 71, 0.8)',
-                  'rgba(129, 199, 132, 0.8)',
-                  'rgba(165, 214, 167, 0.8)',
-                  'rgba(200, 230, 201, 0.8)'
-                ],
-                borderColor: '#fff',
-                borderWidth: 2
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false
-            }
-          });
-        }
-        
-        // Initialize gender chart
-        const genderChartEl = document.getElementById('genderChart');
-        if (genderChartEl) {
-          const genderCtx = genderChartEl.getContext('2d');
-          const genderData = this.getGenderData();
-          this.charts.gender = new Chart(genderCtx, {
-            type: 'pie',
-            data: {
-              labels: genderData.labels,
-              datasets: [{
-                data: genderData.values,
-                backgroundColor: [
-                  'rgba(5, 103, 49, 0.8)',
-                  'rgba(129, 199, 132, 0.8)',
-                  'rgba(200, 230, 201, 0.8)'
-                ],
-                borderColor: '#fff',
-                borderWidth: 2
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false
-            }
-          });
+            });
+          }
+          
+          // Process barangay data
+          const barangayLabels = data.barangays.map(b => b.barangay || 'Unknown');
+          const barangayValues = data.barangays.map(b => b.count);
+          
+          // Initialize barangay chart
+          const barangayChartEl = document.getElementById('barangayChart');
+          if (barangayChartEl) {
+            const barangayCtx = barangayChartEl.getContext('2d');
+            this.charts.barangay = new Chart(barangayCtx, {
+              type: 'doughnut',
+              data: {
+                labels: barangayLabels,
+                datasets: [{
+                  data: barangayValues,
+                  backgroundColor: [
+                    'rgba(5, 103, 49, 0.8)',
+                    'rgba(46, 125, 50, 0.8)',
+                    'rgba(67, 160, 71, 0.8)',
+                    'rgba(129, 199, 132, 0.8)',
+                    'rgba(165, 214, 167, 0.8)',
+                    'rgba(200, 230, 201, 0.8)'
+                  ],
+                  borderColor: '#fff',
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false
+              }
+            });
+          }
+          
+          // Process gender data
+          const genderLabels = data.genders.map(g => g.gender || 'Unknown');
+          const genderValues = data.genders.map(g => g.count);
+          
+          // Initialize gender chart
+          const genderChartEl = document.getElementById('genderChart');
+          if (genderChartEl) {
+            const genderCtx = genderChartEl.getContext('2d');
+            this.charts.gender = new Chart(genderCtx, {
+              type: 'pie',
+              data: {
+                labels: genderLabels,
+                datasets: [{
+                  data: genderValues,
+                  backgroundColor: [
+                    'rgba(5, 103, 49, 0.8)',
+                    'rgba(129, 199, 132, 0.8)',
+                    'rgba(200, 230, 201, 0.8)'
+                  ],
+                  borderColor: '#fff',
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false
+              }
+            });
+          }
+        } catch(error) {
+          console.error('Error initializing charts:', error);
         }
       }
       
