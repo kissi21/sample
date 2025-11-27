@@ -1134,10 +1134,10 @@
       }
     }
     .admin-sub-section {
-      display: none;
+      display: none !important;
     }
     .admin-sub-section.active {
-      display: block;
+      display: block !important;
     }
     #admin-dashboard .logout-btn {
       background-color: #e74c3c;
