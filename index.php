@@ -658,11 +658,12 @@
       padding: 20px;
       box-shadow: 2px 0 5px rgba(0,0,0,0.1);
       flex-shrink: 0;
-      position: sticky; /* Make sidebar sticky */
-      top: 0; /* Stick to top of viewport */
-      height: 100vh; /* Full viewport height */
-      overflow-y: auto; /* Enable scrolling if content is too long */
-      z-index: 100; /* Ensure it stays above other content */
+      position: fixed;
+      top: 80px;
+      left: 0;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+      z-index: 50;
     }
     #admin-dashboard .admin-sidebar h2 {
       color: white;
@@ -784,7 +785,9 @@
       padding: 30px;
       background-color: #ffffff;
       margin: 0;
+      margin-left: 250px;
       overflow-y: auto;
+      width: calc(100% - 250px);
     }
     #admin-dashboard .admin-main-content h1 {
       color: #34495e;
