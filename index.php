@@ -105,12 +105,17 @@
     .dropdown a:hover {
       background-color: #f1f1f1;
     }
-    .hero, .section, .content-section, #pre-enrollment, #fileSubmission {
+    .hero, .section, .content-section, #pre-enrollment, #fileSubmission, #admin-dashboard, #student-dashboard {
       display: none;
       padding: 60px 20px;
     }
-    .hero.active, .section.active, .content-section.active, #pre-enrollment.active, #fileSubmission.active {
+    .hero.active, .section.active, .content-section.active, #pre-enrollment.active, #fileSubmission.active, #admin-dashboard.active, #student-dashboard.active {
       display: block;
+      position: relative;
+      z-index: 1;
+    }
+    #admin-dashboard.active, #student-dashboard.active {
+      padding: 0;
     }
 /* ✅ HERO SECTION STYLES */
 .hero {
@@ -5652,7 +5657,7 @@ Database Technology College, Inc.</textarea>
     let currentApplicationId = null; // Variable to store the current application ID being viewed
     
     function showPage(pageId) {
-      const sections = document.querySelectorAll('.hero, .section, .content-section, #pre-enrollment, #admin-dashboard, #login, #gallery');
+      const sections = document.querySelectorAll('.hero, .section, .content-section, #pre-enrollment, #admin-dashboard, #student-dashboard, #login, #gallery');
       sections.forEach(section => {
         section.classList.remove('active');
       });
@@ -5665,6 +5670,10 @@ Database Technology College, Inc.</textarea>
           if (pageId === 'admin-dashboard') {
             setTimeout(() => {
               showAdminSection('admin-overview');
+            }, 50);
+          } else if (pageId === 'student-dashboard') {
+            setTimeout(() => {
+              loadStudentDashboard();
             }, 50);
           }
         }
@@ -5707,24 +5716,38 @@ Database Technology College, Inc.</textarea>
     }
     
     function handleLogin(username, password) {
-      
-      if (username === 'admin@dbtc.com' && password === 'admin123') {
-        currentUser = username;
-        userRole = 'admin';
-        
-        document.querySelector('.nav-links').classList.add('hide-nav-links');
-        
-        document.getElementById('loginLink').style.display = 'none';
-        document.getElementById('adminDashboardLink').style.display = 'block';
-       
-        showPage('admin-dashboard');
-       
-        setTimeout(() => {
-          showAdminSection('admin-overview');
-        }, 100);
-        return true;
-      }
-      return false;
+      return fetch('login.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password)
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.status === 'success') {
+          currentUser = username;
+          userRole = data.role;
+          document.querySelector('.nav-links').classList.add('hide-nav-links');
+          document.getElementById('loginLink').style.display = 'none';
+          document.getElementById('adminDashboardLink').style.display = userRole === 'admin' ? 'block' : 'none';
+          document.getElementById('studentDashboardLink').style.display = userRole === 'student' ? 'block' : 'none';
+          
+          if (userRole === 'admin') {
+            showPage('admin-dashboard');
+            setTimeout(() => showAdminSection('admin-overview'), 100);
+          } else if (userRole === 'student') {
+            showPage('student-dashboard');
+          } else if (userRole === 'registrar') {
+            showPage('admin-dashboard');
+            setTimeout(() => showAdminSection('admin-students'), 100);
+          }
+          return true;
+        }
+        return false;
+      })
+      .catch(err => {
+        console.error(err);
+        return false;
+      });
     }
     
     function logout() {
@@ -5757,18 +5780,20 @@ Database Technology College, Inc.</textarea>
           const username = document.getElementById('loginUsername').value;
           const password = document.getElementById('loginPassword').value;
           const messageDiv = document.getElementById('loginMessage');
-          if (handleLogin(username, password)) {
-            messageDiv.innerHTML = '<p style="color: green;">Login successful! Redirecting...</p>';
-            this.reset();
-            setTimeout(() => {
-              messageDiv.innerHTML = '';
-            }, 2000);
-          } else {
-            messageDiv.innerHTML = '<p style="color: red;">Invalid username or password. Please try again.</p>';
-            setTimeout(() => {
-              messageDiv.innerHTML = '';
-            }, 3000);
-          }
+          handleLogin(username, password).then(success => {
+            if (success) {
+              messageDiv.innerHTML = '<p style="color: green;">Login successful! Redirecting...</p>';
+              this.reset();
+              setTimeout(() => {
+                messageDiv.innerHTML = '';
+              }, 2000);
+            } else {
+              messageDiv.innerHTML = '<p style="color: red;">Invalid username or password. Please try again.</p>';
+              setTimeout(() => {
+                messageDiv.innerHTML = '';
+              }, 3000);
+            }
+          });
         });
       }
       
