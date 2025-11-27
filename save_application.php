@@ -4,7 +4,6 @@ ini_set('display_errors', 1);
 include 'config.php';
 
 header('Content-Type: application/json');
-include 'config.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -43,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motherContact = $_POST['motherContact'] ?? '';
     $guardianContact = $_POST['guardianContact'] ?? '';
 
-    // Handle uploaded files
     $documents = [];
     if (!empty($_FILES)) {
         foreach ($_FILES as $file) {
@@ -60,23 +58,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $docsString = implode(',', $documents);
 
-    $stmt = $conn->prepare("INSERT INTO applications 
-        (schoolYear, lrn, returning, gradeLevel, lastGrade, lastSY, lastSchool, schoolType, strand, schoolName, schoolID, schoolAddress, psaNo, studentLRN, lastName, firstName, middleName, suffix, birthDate, age, sex, motherTongue, religion, province, city, barangay, address, region, fatherName, motherName, guardianName, fatherContact, motherContact, guardianContact, documents)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+    try {
+        $stmt = $conn->prepare("INSERT INTO applications 
+            (schoolYear, lrn, returning, gradeLevel, lastGrade, lastSY, lastSchool, schoolType, strand, schoolName, schoolID, schoolAddress, psaNo, studentLRN, lastName, firstName, middleName, suffix, birthDate, age, sex, motherTongue, religion, province, city, barangay, address, region, fatherName, motherName, guardianName, fatherContact, motherContact, guardianContact, documents)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
-    $stmt->bind_param("ssssssssssssssssssisissssssssssss", 
-        $schoolYear, $lrn, $returning, $gradeLevel, $lastGrade, $lastSY, $lastSchool, $schoolType, $strand, $schoolName, $schoolID, $schoolAddress, $psaNo, $studentLRN, $lastName, $firstName, $middleName, $suffix, $birthDate, $age, $sex, $motherTongue, $religion, $province, $city, $barangay, $address, $region, $fatherName, $motherName, $guardianName, $fatherContact, $motherContact, $guardianContact, $docsString);
+        $stmt->execute([
+            $schoolYear, $lrn, $returning, $gradeLevel, $lastGrade, $lastSY, $lastSchool, $schoolType, $strand, 
+            $schoolName, $schoolID, $schoolAddress, $psaNo, $studentLRN, $lastName, $firstName, $middleName, 
+            $suffix, $birthDate, $age, $sex, $motherTongue, $religion, $province, $city, $barangay, $address, 
+            $region, $fatherName, $motherName, $guardianName, $fatherContact, $motherContact, $guardianContact, $docsString
+        ]);
 
-    if ($stmt->execute()) {
         echo json_encode(['status'=>'success']);
-    } else {
-        echo json_encode(['status'=>'error','message'=>$stmt->error]);
+    } catch(PDOException $e) {
+        echo json_encode(['status'=>'error','message'=>$e->getMessage()]);
     }
 
 } else {
     echo json_encode(['status'=>'error','message'=>'Invalid request']);
 }
-echo "Reached save_application.php"; 
-exit;
-
 ?>
