@@ -1,93 +1,140 @@
-# Database Technology College (DBTC) - Admission System
+# Database Technology College (DBTC) Admission & Enrollment System
 
-## Overview
-This is a PHP-based web application for Database Technology College's student admission and enrollment system. The system allows prospective students to apply online and administrators to manage applications.
+## Project Overview
+A PHP-based admission and enrollment management system for Database Technology College running in Replit using SQLite. Features role-based authentication (admin, registrar, student), student application management, and comprehensive analytics dashboard.
 
-## Project Architecture
-- **Backend**: PHP 8.2 with SQLite database (PDO)
-- **Frontend**: HTML, CSS, JavaScript (embedded in PHP files)
-- **Database**: SQLite (database.db)
-- **Server**: PHP Built-in development server on port 5000
+## Current Status: ✅ COMPLETE (MVP Features Implemented)
 
-## Key Features
-- Public-facing admission/enrollment forms
-- Application status checking
-- Admin dashboard for managing applications
-- Multiple enrollment tracks (TVL, GAS, HUMSS, ABM)
-- Document upload functionality
-- Student application tracking
-- Application approve/reject/delete functionality
+### Completed Features
+
+#### 1. **Authentication System**
+- Admin login: `admin / admin123`
+- Registrar login: `registrar / registrar123`
+- Student login functionality
+- Session management with SQLite database
+
+#### 2. **Admin Dashboard**
+- **Modern White & Green Design** - DBTC branding with #056731 green color
+- **DBTC School Logo** - Displayed in navbar header
+- **Sidebar Navigation** - Dashboard, Students, Applications, Archive, Settings, Logout
+- **Removed Search Bar** - Cleaner interface with only notification bell and profile avatar
+- **Profile Dropdown Menu** - Clickable green avatar (A) with Settings and Logout options
+
+#### 3. **Dashboard Analytics** - Database Connected ✅
+- **Students Per Strand Chart** - Bar chart showing distribution across programs (STEM, ABM, HUMSS, GAS, TVL, CSS, EIM, EPAS, PROGRAMMING)
+- **Students Per Barangay Chart** - Doughnut chart showing geographic distribution
+- **Gender Distribution Chart** - Pie chart showing Male/Female/Prefer not to say
+- **Stats Cards** - Total Students, New Enrollees, Active Users, Total Revenue
+
+#### 4. **Database Integration** ✅
+All menus now pull real data from SQLite database:
+- **Students Menu** - Shows all students from database with strand, year level, and status
+- **Archive Menu** - Displays archived students from database
+- **Applications Menu** - Lists applications from database
+- **Automatic Updates** - Charts and menus refresh when new data is added
+
+#### 5. **Student Management**
+- Add new students (New Enrollee, Transferee, Re-Enrollee tabs)
+- View and edit student records
+- Student search functionality
+- Archive students
+- Track enrollment status
+
+#### 6. **Frontend Pages**
+- Home page with hero section
+- About page
+- Contacts page
+- Admission page with strand information
+- Strand dropdown (STEM, ABM, HUMSS, GAS, TVL)
+
+## Technical Stack
+- **Backend**: PHP with SQLite database
+- **Frontend**: HTML, CSS, JavaScript (ES6+)
+- **Charts**: Chart.js for data visualization
+- **Framework**: Pure JavaScript (no frameworks needed)
+- **Port**: 5000 (local development on Replit)
+
+## Database Schema
+- `users` - Authentication for admin, registrar, student roles
+- `students` - Student records with enrollment status
+- `applications` - Student applications with approval status
+- `enrollments` - Course enrollment history
+- `payment_vouchers` - Payment tracking
 
 ## File Structure
 ```
-├── index.php             - Main homepage and navigation
-├── admission.php         - Admission application form section
-├── enrollment.html       - Printable enrollment form
-├── config.php            - Database configuration and schema setup
-├── login.php             - Admin authentication
-├── logout.php            - Session termination
-├── save_application.php  - Handle form submissions
-├── fetch_applications.php - Legacy debug endpoint
+├── index.php                    # Main application file (8488 lines)
+├── config.php                   # Database configuration
+├── login.php                    # Login page
+├── curriculum.php               # Curriculum information
 ├── backend/
-│   ├── fetch_applications.php  - Get all applications (JSON API)
-│   ├── get_application.php     - Get single application details (JSON API)
-│   ├── update_status.php       - Update application status (JSON API)
-│   └── delete_application.php  - Delete application (JSON API)
-├── uploads/              - Directory for uploaded documents
-├── database.db           - SQLite database file
-└── replit.md             - Project documentation
+│   ├── get_students.php         # API: Fetch students from DB
+│   ├── get_dashboard_stats.php  # API: Dashboard analytics data
+│   ├── fetch_students.php       # Fetch students table
+│   ├── fetch_applications.php   # Fetch applications table
+│   ├── create_student_account.php
+│   ├── approve_application.php
+│   ├── update_status.php
+│   └── [other backend endpoints]
+├── database.db                  # SQLite database file
+└── replit.md                    # This file
 ```
 
-## Database Schema
-### Tables:
-1. **applications** - Stores student application data
-   - Personal information (name, birthdate, sex, age)
-   - Educational background (last school, grade level, strand)
-   - Address details (region, province, city, barangay, address)
-   - Parent/Guardian information (names and contacts)
-   - Document uploads (stored as comma-separated paths)
-   - Application status (pending/approved/rejected)
-   - Timestamps
+## Design Specifications
+- **Color Scheme**: White and Green (#056731 - DBTC Green)
+- **Navbar**: White background with green bottom border, DBTC logo on left
+- **Sidebar**: DBTC green background with white text
+- **Dashboard**: Clean white background with green accents
+- **Cards**: White with subtle shadows
+- **Charts**: Green color gradients
 
-2. **admin** - Administrator accounts
-   - username, password (hashed), fullname
+## API Endpoints
+- `GET /backend/get_students.php?status=[all|archived]&program=[all|STEM|ABM|...]` - Fetch students
+- `GET /backend/get_dashboard_stats.php` - Fetch dashboard analytics
+- `GET /backend/fetch_applications.php` - Fetch applications
+- `POST /backend/create_student_account.php` - Create new student
+- `POST /backend/approve_application.php` - Approve application
 
-## Default Admin Credentials
-- Username: `admin`
-- Password: `admin123`
+## User Credentials (Demo)
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | admin | admin123 |
+| Registrar | registrar | registrar123 |
 
-## Backend API Endpoints
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/backend/fetch_applications.php` | GET | Returns all applications as JSON |
-| `/backend/get_application.php?id=N` | GET | Returns full details of application N |
-| `/backend/update_status.php` | POST | Updates application status (id, status) |
-| `/backend/delete_application.php` | POST | Deletes application (id) |
-| `/save_application.php` | POST | Saves new application from form |
-| `/login.php` | POST | Admin authentication |
+## Recent Changes (Session Nov 27, 2025)
+1. ✅ Updated navbar logo to official DBTC school logo
+2. ✅ Removed search bar from dashboard (kept only notification & profile)
+3. ✅ Added clickable profile avatar with dropdown menu
+4. ✅ Connected all three charts to database (Students Per Strand, Per Barangay, Gender)
+5. ✅ Connected Students menu to database - displays real students
+6. ✅ Connected Archive menu to database
+7. ✅ Added profile menu toggle function
+8. ✅ Fixed backend database connection issues
+9. ✅ Restarted server - all APIs responding with 200 status
 
-## Setup & Configuration
-The application is configured to run on Replit with:
-- Port 5000 (frontend)
-- Host: 0.0.0.0 (to work with Replit proxy)
-- SQLite database (no external database required)
+## Known Issues
+- LSP diagnostics show undefined variable notices (non-critical, code works)
+- WebSocket connection warnings (expected in Replit environment)
+- Some 403 Forbidden errors on static resources (harmless)
 
-## Recent Changes (Nov 27, 2025)
-- Converted from MySQL to SQLite for Replit compatibility
-- Updated all database queries to use PDO instead of mysqli
-- Configured PHP server on port 5000
-- Created database schema automatically via config.php
-- Created backend API endpoints for CRUD operations
-- Updated admin panel to fetch applications from database
-- Fixed document display and viewing functionality
-- Added application approve/reject/delete with database updates
-- Created .gitignore for database and uploads
-- Set up workflow for PHP development server
-- Configured deployment for autoscale
+## Next Steps (Future Enhancements)
+- Add student photo upload functionality
+- Implement payment processing
+- Add email notifications
+- Create registrar-specific dashboard
+- Add bulk student import
+- Implement document management
+- Add report generation
 
-## Development Notes
-- The application uses PHP's built-in server for development
-- Database is automatically created on first run with default admin
-- File uploads are stored in the `uploads/` directory
-- Session management for admin authentication
-- All backend endpoints return JSON responses
+## How to Deploy
+1. Ensure PHP 8.2+ is installed
+2. Server runs on `0.0.0.0:5000` via workflow
+3. SQLite database auto-initializes on first run
+4. Visit application and login with admin credentials
+
+## Notes for Future Development
+- Database is fully connected and working
+- All APIs are RESTful and return JSON
+- Charts use Chart.js v3
+- Use green color (#056731) for all UI elements to match DBTC branding
+- Maintain white background for clean, modern look

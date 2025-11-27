@@ -2625,7 +2625,7 @@
 <header class="navbar">
 <div class="container">
 <div class="logo">
-<img src="https://i.postimg.cc/W3R5K1Ng/DBTC-logo.png" alt="DBTC Logo" style="background:white;padding:5px;border-radius:8px;"/>
+<img src="https://www.bing.com/th/id/OIP.G1rpxHjk4LpfHbMzHmuzfwAAAA?w=160&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2" alt="DBTC Logo" style="background:white;padding:5px;border-radius:8px;height:70px;"/>
 <span>Database Technology College</span>
 </div>
 <nav>
