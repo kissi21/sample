@@ -30,33 +30,35 @@
     }
     .navbar {
       background-color: #ffffff;
-      border-bottom: 1px solid #ddd;
+      border-bottom: 3px solid #056731;
       position: sticky;
       top: 0;
       width: 100%;
       z-index: 999;
+      box-shadow: 0 2px 8px rgba(5, 103, 49, 0.1);
     }
     .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 40px;
-      max-width: 1200px;
+      padding: 10px 40px;
+      max-width: 1400px;
       margin: auto;
       flex-wrap: wrap;
     }
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 15px;
     }
     .logo img {
-      height: 60px;
+      height: 70px;
     }
     .logo span {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
-      color: #006400;
+      color: #056731;
+      letter-spacing: 0.5px;
     }
     .nav-links {
   list-style: none;
@@ -644,7 +646,7 @@
       display: none; /* Hidden by default */
       flex-direction: row; /* Side by side layout */
       min-height: calc(100vh - 80px);
-      background-color: #f0f2f5;
+      background-color: #ffffff;
       padding: 0;
       text-align: left;
     }
@@ -652,11 +654,11 @@
       display: flex; /* Only show when active */
     }
     #admin-dashboard .admin-sidebar {
-      width: 200px;
-      background-color: #3f5a6f;
+      width: 220px;
+      background-color: #056731;
       color: white;
       padding: 20px;
-      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      box-shadow: 2px 0 5px rgba(5, 103, 49, 0.2);
       flex-shrink: 0;
       position: fixed;
       top: 0;
@@ -699,8 +701,10 @@
       color: #ffffff;
     }
     #admin-dashboard .admin-sidebar ul li a.active {
-      background-color: #2e7d32;
+      background-color: rgba(255, 255, 255, 0.2);
       color: #ffffff;
+      border-left: 3px solid #ffffff;
+      padding-left: 12px;
     }
     
     /* Student Dashboard Styles */
@@ -793,11 +797,11 @@
     #admin-dashboard .admin-main-content {
       flex: 1;
       padding: 30px;
-      background-color: #f5f5f5;
+      background-color: #ffffff;
       margin: 0;
-      margin-left: 200px;
+      margin-left: 220px;
       overflow-y: auto;
-      width: calc(100% - 200px);
+      width: calc(100% - 220px);
     }
     #admin-dashboard .admin-main-content h1 {
       color: #34495e;
