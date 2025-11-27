@@ -652,44 +652,54 @@
       display: flex; /* Only show when active */
     }
     #admin-dashboard .admin-sidebar {
-      width: 250px;
-      background-color: #056731;
+      width: 200px;
+      background-color: #3f5a6f;
       color: white;
       padding: 20px;
       box-shadow: 2px 0 5px rgba(0,0,0,0.1);
       flex-shrink: 0;
       position: fixed;
-      top: 80px;
+      top: 0;
       left: 0;
-      height: calc(100vh - 80px);
+      height: 100vh;
       overflow-y: auto;
       z-index: 50;
+      display: flex;
+      flex-direction: column;
     }
     #admin-dashboard .admin-sidebar h2 {
       color: white;
       margin-bottom: 30px;
-      font-size: 1.8rem;
-      text-align: center;
+      font-size: 14px;
+      text-align: left;
+      font-weight: 700;
     }
     #admin-dashboard .admin-sidebar ul {
       list-style: none;
       padding: 0;
+      flex: 1;
     }
     #admin-dashboard .admin-sidebar ul li {
-      margin-bottom: 10px;
+      margin-bottom: 15px;
     }
     #admin-dashboard .admin-sidebar ul li a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       padding: 12px 15px;
       text-decoration: none;
-      color: #ecf0f1;
+      color: #e0e0e0;
       font-weight: 500;
-      border-radius: 5px;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      font-size: 14px;
     }
-    #admin-dashboard .admin-sidebar ul li a:hover,
+    #admin-dashboard .admin-sidebar ul li a:hover {
+      background-color: rgba(255,255,255,0.1);
+      color: #ffffff;
+    }
     #admin-dashboard .admin-sidebar ul li a.active {
-      background-color: #34495e;
+      background-color: #2e7d32;
       color: #ffffff;
     }
     
@@ -783,11 +793,11 @@
     #admin-dashboard .admin-main-content {
       flex: 1;
       padding: 30px;
-      background-color: #ffffff;
+      background-color: #f5f5f5;
       margin: 0;
-      margin-left: 250px;
+      margin-left: 200px;
       overflow-y: auto;
-      width: calc(100% - 250px);
+      width: calc(100% - 200px);
     }
     #admin-dashboard .admin-main-content h1 {
       color: #34495e;
@@ -3627,52 +3637,84 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section class="section" id="admin-dashboard">
 <div class="admin-sidebar">
-<h2>Admin Panel</h2>
+<h2 style="display:flex;align-items:center;gap:8px;margin-bottom:40px;color:#fff;font-size:18px;"><i class="fas fa-school"></i> SCHOOL</h2>
 <ul>
-<li><a class="active" href="#" onclick="showAdminSection('admin-overview')">Overview</a></li>
-<li><a href="#" onclick="showAdminSection('admin-students')">All Students</a></li>
-<li><a href="#" onclick="showAdminSection('admin-applications')">Applications</a></li>
-<li><a href="#" onclick="showAdminSection('admin-archive')">Archive</a></li>
-<li><a href="#" onclick="showAdminSection('admin-settings')">Settings</a></li>
-<li><a href="#" onclick="logout()">Logout</a></li>
+<li><a class="active" href="#" onclick="showAdminSection('admin-overview')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+<li><a href="#" onclick="showAdminSection('admin-students')"><i class="fas fa-users"></i> Students</a></li>
+<li><a href="#" onclick="showAdminSection('admin-applications')"><i class="fas fa-file-alt"></i> Applications</a></li>
+<li><a href="#" onclick="showAdminSection('admin-archive')"><i class="fas fa-archive"></i> Archive</a></li>
+<li><a href="#" onclick="showAdminSection('admin-settings')"><i class="fas fa-cog"></i> Settings</a></li>
+<li style="margin-top:auto;"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
 </ul>
 </div>
 <div class="admin-main-content">
 <div class="admin-sub-section active" id="admin-overview">
-<div class="dashboard-header">
-<div class="dashboard-title">
-<h1>Dashboard</h1>
-<span class="dashboard-date">Saturday, November 15, 2025</span>
+<div class="dashboard-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+<div>
+<h1 style="margin:0;font-size:28px;color:#333;">Dashboard</h1>
+<div style="display:flex;gap:10px;margin-top:8px;align-items:center;color:#666;">
+<input type="text" placeholder="Search for students/scholarships" style="padding:8px 12px;border:1px solid #ddd;border-radius:6px;width:300px;"/>
+<span style="font-size:20px;cursor:pointer;"><i class="fas fa-bell"></i></span>
+<div style="width:32px;height:32px;background:#333;border-radius:50%;"></div>
 </div>
-<div class="admin-profile">
-<span>Administrator</span>
-<div class="profile-avatar">A</div>
 </div>
 </div>
+
+<!-- Stats Cards -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px;">
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<div style="font-size:28px;font-weight:bold;color:#2e5f4a;">12478</div>
+<div style="color:#666;font-size:14px;margin-top:8px;">Total Students</div>
+</div>
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<div style="font-size:28px;font-weight:bold;color:#2e5f4a;">478</div>
+<div style="color:#666;font-size:14px;margin-top:8px;">New Enrollees</div>
+</div>
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<div style="font-size:28px;font-weight:bold;color:#2e5f4a;">8908</div>
+<div style="color:#666;font-size:14px;margin-top:8px;">Active Users</div>
+</div>
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<div style="font-size:28px;font-weight:bold;color:#2e5f4a;">$42.8k</div>
+<div style="color:#666;font-size:14px;margin-top:8px;">Total Revenue</div>
+</div>
+</div>
+
 <!-- Charts Section -->
-<div class="chart-grid">
-<div class="chart-card">
-<h3>Students by Strand</h3>
-<div class="chart-container">
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 20px 0;color:#333;">Total Earnings</h3>
+<div style="height:250px;">
 <canvas id="strandChart"></canvas>
 </div>
 </div>
-<div class="chart-card">
-<h3>Students by Gender</h3>
-<div class="chart-container">
-<canvas id="genderChart"></canvas>
+
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 20px 0;color:#333;">Events Calendar</h3>
+<div style="font-size:12px;color:#666;">
+<div style="margin:8px 0;">📅 December 2025</div>
+<div style="margin:8px 0;">🎓 Foundation Day</div>
+<div style="margin:8px 0;">📝 Midterm Exams</div>
+<div style="margin:8px 0;">🎉 Year End Party</div>
 </div>
 </div>
-<div class="chart-card">
-<h3>Students by Location</h3>
-<div class="chart-container">
-<canvas id="locationChart"></canvas>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 15px 0;color:#333;">Top Performers</h3>
+<div style="font-size:13px;">
+<div style="padding:8px 0;border-bottom:1px solid #eee;">👤 John Reyes - 95.2%</div>
+<div style="padding:8px 0;border-bottom:1px solid #eee;">👤 Maria Santos - 94.1%</div>
+<div style="padding:8px 0;">👤 Angela Garcia - 93.8%</div>
 </div>
 </div>
-<div class="chart-card">
-<h3>Students by Grade Level</h3>
-<div class="chart-container">
-<canvas id="gradeChart"></canvas>
+
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 15px 0;color:#333;">Attendance</h3>
+<div style="text-align:center;padding:20px;">
+<div style="font-size:32px;font-weight:bold;color:#2e5f4a;">84%</div>
+<div style="color:#666;font-size:13px;margin-top:8px;">Average Attendance</div>
 </div>
 </div>
 </div>
