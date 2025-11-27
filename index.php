@@ -3655,11 +3655,11 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="admin-sidebar">
 <h2 style="display:flex;align-items:center;gap:8px;margin-bottom:40px;color:#fff;font-size:18px;"><i class="fas fa-school"></i> SCHOOL</h2>
 <ul>
-<li><a class="active" href="#" onclick="(async()=>await showAdminSection('admin-overview'))()"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-<li><a href="#" onclick="(async()=>await showAdminSection('admin-students'))()"><i class="fas fa-users"></i> Students</a></li>
-<li><a href="#" onclick="(async()=>await showAdminSection('admin-applications'))()"><i class="fas fa-file-alt"></i> Applications</a></li>
-<li><a href="#" onclick="(async()=>await showAdminSection('admin-archive'))()"><i class="fas fa-archive"></i> Archive</a></li>
-<li><a href="#" onclick="showAdminSection('admin-settings')"><i class="fas fa-cog"></i> Settings</a></li>
+<li><a class="active" href="#" onclick="(async()=>await showAdminSection('admin-overview'))(); return false;"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-students'))(); return false;"><i class="fas fa-users"></i> Students</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-applications'))(); return false;"><i class="fas fa-file-alt"></i> Applications</a></li>
+<li><a href="#" onclick="(async()=>await showAdminSection('admin-archive'))(); return false;"><i class="fas fa-archive"></i> Archive</a></li>
+<li><a href="#" onclick="showAdminSection('admin-settings'); return false;"><i class="fas fa-cog"></i> Settings</a></li>
 <li style="margin-top:auto;"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
 </ul>
 </div>
