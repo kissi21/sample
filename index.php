@@ -2625,7 +2625,7 @@
 <header class="navbar">
 <div class="container">
 <div class="logo">
-<img src="https://tse2.mm.bing.net/th/id/OIP.G1rpxHjk4LpfHbMzHmuzfwAAAA?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"/>
+<img src="https://i.postimg.cc/W3R5K1Ng/DBTC-logo.png" alt="DBTC Logo" style="background:white;padding:5px;border-radius:8px;"/>
 <span>Database Technology College</span>
 </div>
 <nav>
@@ -3685,10 +3685,24 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <!-- Charts Section -->
-<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-top:20px;">
-<h3 style="margin:0 0 20px 0;color:#333;">Total Earnings by Strand</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 20px 0;color:#333;">Students Per Strand</h3>
 <div style="height:300px;">
 <canvas id="strandChart"></canvas>
+</div>
+</div>
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+<h3 style="margin:0 0 20px 0;color:#333;">Students Per Barangay</h3>
+<div style="height:300px;">
+<canvas id="barangayChart"></canvas>
+</div>
+</div>
+</div>
+<div style="background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-top:20px;">
+<h3 style="margin:0 0 20px 0;color:#333;">Gender Distribution</h3>
+<div style="height:300px;">
+<canvas id="genderChart"></canvas>
 </div>
 </div>
 <!-- Create Student Account Section -->
@@ -7659,58 +7673,110 @@ Database Technology College, Inc.</textarea>
       // New method to initialize charts
       initializeCharts() {
         // Destroy existing charts if they exist
-        if (this.charts.strand) {
-          this.charts.strand.destroy();
-        }
+        if (this.charts.strand) this.charts.strand.destroy();
+        if (this.charts.barangay) this.charts.barangay.destroy();
+        if (this.charts.gender) this.charts.gender.destroy();
         
         // Initialize strand chart
         const strandChartEl = document.getElementById('strandChart');
-        if (!strandChartEl) return;
-        const strandCtx = strandChartEl.getContext('2d');
-        const strandData = this.getStrandData();
-        this.charts.strand = new Chart(strandCtx, {
-          type: 'bar',
-          data: {
-            labels: strandData.labels,
-            datasets: [{
-              label: 'Number of Students',
-              data: strandData.values,
-              backgroundColor: [
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(54, 162, 235, 0.7)',
-                'rgba(255, 206, 86, 0.7)',
-                'rgba(75, 192, 192, 0.7)',
-                'rgba(153, 102, 255, 0.7)',
-                'rgba(255, 159, 64, 0.7)',
-                'rgba(199, 199, 199, 0.7)',
-                'rgba(83, 102, 255, 0.7)'
-              ],
-              borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)',
-                'rgba(199, 199, 199, 1)',
-                'rgba(83, 102, 255, 1)'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              y: {
-                beginAtZero: true,
-                ticks: {
-                  precision: 0
-                }
+        if (strandChartEl) {
+          const strandCtx = strandChartEl.getContext('2d');
+          const strandData = this.getStrandData();
+          this.charts.strand = new Chart(strandCtx, {
+            type: 'bar',
+            data: {
+              labels: strandData.labels,
+              datasets: [{
+                label: 'Number of Students',
+                data: strandData.values,
+                backgroundColor: 'rgba(5, 103, 49, 0.7)',
+                borderColor: 'rgba(5, 103, 49, 1)',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } }
               }
             }
-          }
-        });
+          });
+        }
+        
+        // Initialize barangay chart
+        const barangayChartEl = document.getElementById('barangayChart');
+        if (barangayChartEl) {
+          const barangayCtx = barangayChartEl.getContext('2d');
+          const barangayData = this.getBarangayData();
+          this.charts.barangay = new Chart(barangayCtx, {
+            type: 'doughnut',
+            data: {
+              labels: barangayData.labels,
+              datasets: [{
+                data: barangayData.values,
+                backgroundColor: [
+                  'rgba(5, 103, 49, 0.8)',
+                  'rgba(46, 125, 50, 0.8)',
+                  'rgba(67, 160, 71, 0.8)',
+                  'rgba(129, 199, 132, 0.8)',
+                  'rgba(165, 214, 167, 0.8)',
+                  'rgba(200, 230, 201, 0.8)'
+                ],
+                borderColor: '#fff',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false
+            }
+          });
+        }
+        
+        // Initialize gender chart
+        const genderChartEl = document.getElementById('genderChart');
+        if (genderChartEl) {
+          const genderCtx = genderChartEl.getContext('2d');
+          const genderData = this.getGenderData();
+          this.charts.gender = new Chart(genderCtx, {
+            type: 'pie',
+            data: {
+              labels: genderData.labels,
+              datasets: [{
+                data: genderData.values,
+                backgroundColor: [
+                  'rgba(5, 103, 49, 0.8)',
+                  'rgba(129, 199, 132, 0.8)',
+                  'rgba(200, 230, 201, 0.8)'
+                ],
+                borderColor: '#fff',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false
+            }
+          });
+        }
+      }
+      
+      // Method to get barangay data
+      getBarangayData() {
+        const barangays = {
+          'Barangay 1': 120,
+          'Barangay 2': 95,
+          'Barangay 3': 87,
+          'Barangay 4': 110,
+          'Barangay 5': 76,
+          'Outside City': 45
+        };
+        
+        return {
+          labels: Object.keys(barangays),
+          values: Object.values(barangays)
+        };
       }
       
       // Method to get strand data
@@ -7741,22 +7807,10 @@ Database Technology College, Inc.</textarea>
       // Method to get gender data
       getGenderData() {
         const genderCounts = {
-          'Male': 0,
-          'Female': 0,
-          'Prefer not to say': 0
+          'Male': 356,
+          'Female': 412,
+          'Prefer not to say': 78
         };
-        
-        // Since we don't have gender data in our sample students, we'll simulate it
-        this.students.forEach((student, index) => {
-          // Simulate gender distribution
-          if (index % 3 === 0) {
-            genderCounts['Male']++;
-          } else if (index % 3 === 1) {
-            genderCounts['Female']++;
-          } else {
-            genderCounts['Prefer not to say']++;
-          }
-        });
         
         return {
           labels: Object.keys(genderCounts),
