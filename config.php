@@ -106,9 +106,6 @@ try {
         
         $registrarPassword = password_hash('registrar123', PASSWORD_DEFAULT);
         $stmt->execute(['registrar', $registrarPassword, 'Registrar', 'registrar']);
-        
-        $cashierPassword = password_hash('cashier123', PASSWORD_DEFAULT);
-        $stmt->execute(['cashier', $cashierPassword, 'Cashier', 'cashier']);
     }
     
 } catch(PDOException $e) {
