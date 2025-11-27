@@ -10,7 +10,7 @@ try {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         schoolYear TEXT,
         lrn TEXT,
-        returning TEXT,
+        isReturning TEXT,
         gradeLevel TEXT,
         lastGrade TEXT,
         lastSY TEXT,

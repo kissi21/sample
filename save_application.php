@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         $stmt = $conn->prepare("INSERT INTO applications 
-            (schoolYear, lrn, returning, gradeLevel, lastGrade, lastSY, lastSchool, schoolType, strand, schoolName, schoolID, schoolAddress, psaNo, studentLRN, lastName, firstName, middleName, suffix, birthDate, age, sex, motherTongue, religion, province, city, barangay, address, region, fatherName, motherName, guardianName, fatherContact, motherContact, guardianContact, documents)
+            (schoolYear, lrn, isReturning, gradeLevel, lastGrade, lastSY, lastSchool, schoolType, strand, schoolName, schoolID, schoolAddress, psaNo, studentLRN, lastName, firstName, middleName, suffix, birthDate, age, sex, motherTongue, religion, province, city, barangay, address, region, fatherName, motherName, guardianName, fatherContact, motherContact, guardianContact, documents)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
         $stmt->execute([

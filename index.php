@@ -5747,94 +5747,95 @@ Database Technology College, Inc.</textarea>
       showPage('home');
       
       document.getElementById('adminDashboardLink').style.display = 'none';
-      document.getElementById('admin-dashboard').classList.remove('active');
-      document.getElementById('loginForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const username = document.getElementById('loginUsername').value;
-        const password = document.getElementById('loginPassword').value;
-        const messageDiv = document.getElementById('loginMessage');
-        if (handleLogin(username, password)) {
-          messageDiv.innerHTML = '<p style="color: green;">Login successful! Redirecting...</p>';
-          document.getElementById('loginForm').reset();
-          setTimeout(() => {
-            messageDiv.innerHTML = '';
-          }, 2000);
-        } else {
-          messageDiv.innerHTML = '<p style="color: red;">Invalid username or password. Please try again.</p>';
-          setTimeout(() => {
-            messageDiv.innerHTML = '';
-          }, 3000);
-        }
-      });
-      document.getElementById('contactForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        alert('Thank you for your message! We will get back to you soon.');
-        this.reset();
-      });
+      const adminDashboardEl = document.getElementById('admin-dashboard');
+      if (adminDashboardEl) adminDashboardEl.classList.remove('active');
       
-      document.getElementById('admissionForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const formData = new FormData(this);
-        const requiredDocumentsInput = document.getElementById('requiredDocuments');
-        const uploadedFiles = [];
-        for (let i = 0; i < requiredDocumentsInput.files.length; i++) {
-          uploadedFiles.push(requiredDocumentsInput.files[i].name); // Store file names
-        }
-        const applicationData = {
-          id: Date.now(),
-          name: `${formData.get('firstName')} ${formData.get('lastName')}`, // Combine first and last name
-          email: formData.get('email'),
-          phone: formData.get('phone'),
-          program: formData.get('strand'), // Use 'strand' for program
-          status: 'Pending',
-          submitted: new Date().toISOString().split('T')[0],
-          address: `${formData.get('address')}, ${formData.get('barangay')}, ${formData.get('city')}, ${formData.get('province')}, ${formData.get('region')}`,
-          dob: formData.get('birthDate'),
-          gender: formData.get('gender'),
-          lastSchool: formData.get('lastSchool'),
-          yearAttended: formData.get('yearAttended'),
-          requiredDocuments: uploadedFiles.length > 0 ? uploadedFiles : 'No documents uploaded' // Store uploaded file names
-        };
-        adminPanel.applications.push(applicationData);
-        localStorage.setItem('applications', JSON.stringify(adminPanel.applications));
-        alert('Application submitted successfully! We will contact you soon.');
-        this.reset();
-        adminPanel.loadApplicationsTable(); 
-      });
+      const loginFormEl = document.getElementById('loginForm');
+      if (loginFormEl) {
+        loginFormEl.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const username = document.getElementById('loginUsername').value;
+          const password = document.getElementById('loginPassword').value;
+          const messageDiv = document.getElementById('loginMessage');
+          if (handleLogin(username, password)) {
+            messageDiv.innerHTML = '<p style="color: green;">Login successful! Redirecting...</p>';
+            this.reset();
+            setTimeout(() => {
+              messageDiv.innerHTML = '';
+            }, 2000);
+          } else {
+            messageDiv.innerHTML = '<p style="color: red;">Invalid username or password. Please try again.</p>';
+            setTimeout(() => {
+              messageDiv.innerHTML = '';
+            }, 3000);
+          }
+        });
+      }
       
-      document.getElementById('preEnrollmentForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const formData = new FormData(this);
-        const preRequiredDocumentsInput = document.getElementById('preRequiredDocuments');
-        const uploadedFiles = [];
-        for (let i = 0; i < preRequiredDocumentsInput.files.length; i++) {
-          uploadedFiles.push(preRequiredDocumentsInput.files[i].name); // Store file names
-        }
-        const applicationData = {
-          id: Date.now(),
-          name: `${formData.get('firstName')} ${formData.get('lastName')}`, // Combine first and last name
-          email: formData.get('email'),
-          phone: formData.get('phone'),
-          program: formData.get('strand'), // Use 'strand' for program
-          status: 'Pending',
-          submitted: new Date().toISOString().split('T')[0],
-          address: `${formData.get('address')}, ${formData.get('barangay')}, ${formData.get('city')}, ${formData.get('province')}, ${formData.get('region')}`,
-          dob: formData.get('birthDate'),
-          gender: formData.get('gender'),
-          lastSchool: formData.get('lastSchool'),
-          yearAttended: formData.get('yearAttended'),
-          requiredDocuments: uploadedFiles.length > 0 ? uploadedFiles : 'No documents uploaded' // Store uploaded file names
-        };
-        adminPanel.applications.push(applicationData);
-        localStorage.setItem('applications', JSON.stringify(adminPanel.applications));
-        alert('Pre-enrollment submitted successfully! We will contact you soon.');
-        this.reset();
-        adminPanel.loadApplicationsTable(); 
-      });
+      const contactFormEl = document.getElementById('contactForm');
+      if (contactFormEl) {
+        contactFormEl.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Thank you for your message! We will get back to you soon.');
+          this.reset();
+        });
+      }
+      
+      const admissionFormEl = document.getElementById('admissionForm');
+      if (admissionFormEl) {
+        admissionFormEl.addEventListener('submit', async function(event) {
+          event.preventDefault();
+          const formData = new FormData(this);
+          try {
+            const response = await fetch('save_application.php', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            if (result.status === 'success') {
+              alert('Application submitted successfully! We will contact you soon.');
+              this.reset();
+              if (typeof adminPanel !== 'undefined') adminPanel.loadApplicationsTable();
+            } else {
+              alert('Error submitting application: ' + (result.message || 'Unknown error'));
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('Error submitting application. Please try again.');
+          }
+        });
+      }
+      
+      const preEnrollmentFormEl = document.getElementById('preEnrollmentForm');
+      if (preEnrollmentFormEl) {
+        preEnrollmentFormEl.addEventListener('submit', async function(event) {
+          event.preventDefault();
+          const formData = new FormData(this);
+          try {
+            const response = await fetch('save_application.php', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            if (result.status === 'success') {
+              alert('Pre-enrollment submitted successfully! We will contact you soon.');
+              this.reset();
+              if (typeof adminPanel !== 'undefined') adminPanel.loadApplicationsTable();
+            } else {
+              alert('Error submitting pre-enrollment: ' + (result.message || 'Unknown error'));
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('Error submitting pre-enrollment. Please try again.');
+          }
+        });
+      }
       
       // Handle Create Student Account form submission
-      document.getElementById('createStudentForm').addEventListener('submit', function(event) {
-        event.preventDefault();
+      const createStudentFormEl = document.getElementById('createStudentForm');
+      if (createStudentFormEl) {
+        createStudentFormEl.addEventListener('submit', function(event) {
+          event.preventDefault();
         
         // Get form data
         const formData = new FormData(this);
@@ -5874,48 +5875,58 @@ Database Technology College, Inc.</textarea>
         
         // Reset form
         this.reset();
-      });
+        });
+      }
       
       // Settings form submissions
-      document.getElementById('generalSettingsForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const formData = new FormData(this);
-        const settings = {
-          schoolName: formData.get('schoolName'),
-          schoolAddress: formData.get('schoolAddress'),
-          schoolPhone: formData.get('schoolPhone'),
-          schoolEmail: formData.get('schoolEmail'),
-          schoolWebsite: formData.get('schoolWebsite')
-        };
-        localStorage.setItem('generalSettings', JSON.stringify(settings));
-        adminPanel.showNotification('General settings saved successfully!', 'success');
-      });
+      const generalSettingsFormEl = document.getElementById('generalSettingsForm');
+      if (generalSettingsFormEl) {
+        generalSettingsFormEl.addEventListener('submit', function(event) {
+          event.preventDefault();
+          const formData = new FormData(this);
+          const settings = {
+            schoolName: formData.get('schoolName'),
+            schoolAddress: formData.get('schoolAddress'),
+            schoolPhone: formData.get('schoolPhone'),
+            schoolEmail: formData.get('schoolEmail'),
+            schoolWebsite: formData.get('schoolWebsite')
+          };
+          localStorage.setItem('generalSettings', JSON.stringify(settings));
+          adminPanel.showNotification('General settings saved successfully!', 'success');
+        });
+      }
       
-      document.getElementById('systemConfigForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const formData = new FormData(this);
-        const settings = {
-          timezone: formData.get('timezone'),
-          dateFormat: formData.get('dateFormat'),
-          currency: formData.get('currency'),
-          language: formData.get('language')
-        };
-        localStorage.setItem('systemConfig', JSON.stringify(settings));
-        adminPanel.showNotification('System configuration saved successfully!', 'success');
-      });
+      const systemConfigFormEl = document.getElementById('systemConfigForm');
+      if (systemConfigFormEl) {
+        systemConfigFormEl.addEventListener('submit', function(event) {
+          event.preventDefault();
+          const formData = new FormData(this);
+          const settings = {
+            timezone: formData.get('timezone'),
+            dateFormat: formData.get('dateFormat'),
+            currency: formData.get('currency'),
+            language: formData.get('language')
+          };
+          localStorage.setItem('systemConfig', JSON.stringify(settings));
+          adminPanel.showNotification('System configuration saved successfully!', 'success');
+        });
+      }
       
-      document.getElementById('academicYearForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        const formData = new FormData(this);
-        const settings = {
-          currentAcademicYear: formData.get('currentAcademicYear'),
-          currentSemester: formData.get('currentSemester'),
-          semesterStartDate: formData.get('semesterStartDate'),
-          semesterEndDate: formData.get('semesterEndDate')
-        };
-        localStorage.setItem('academicYear', JSON.stringify(settings));
-        adminPanel.showNotification('Academic year settings saved successfully!', 'success');
-      });
+      const academicYearFormEl = document.getElementById('academicYearForm');
+      if (academicYearFormEl) {
+        academicYearFormEl.addEventListener('submit', function(event) {
+          event.preventDefault();
+          const formData = new FormData(this);
+          const settings = {
+            currentAcademicYear: formData.get('currentAcademicYear'),
+            currentSemester: formData.get('currentSemester'),
+            semesterStartDate: formData.get('semesterStartDate'),
+            semesterEndDate: formData.get('semesterEndDate')
+          };
+          localStorage.setItem('academicYear', JSON.stringify(settings));
+          adminPanel.showNotification('Academic year settings saved successfully!', 'success');
+        });
+      }
       
       document.getElementById('gradingSystemForm').addEventListener('submit', function(event) {
         event.preventDefault();
@@ -6704,41 +6715,59 @@ Database Technology College, Inc.</textarea>
           </tr>
         `).join('');
       }
-      loadApplicationsTable() {
+      async loadApplicationsTable() {
         const tbody = document.getElementById('applications-tbody');
         if (!tbody) return;
-        tbody.innerHTML = this.applications.map(app => `
-          <tr>
-            <td>${app.name}</td>
-            <td>${app.phone}</td>
-            <td>${app.program}</td>
-            <td>${app.submitted}</td>
-            <td>
-              <div class="application-documents">
-                ${app.requiredDocuments && app.requiredDocuments.length > 0 ?
-                  app.requiredDocuments.map(doc => `<span class="document-badge">${doc}</span>`).join('') :
-                  '<span class="document-badge">No documents</span>'
-                }
-              </div>
-            </td>
-            <td>
-              <div class="application-actions">
-                ${app.status === 'Pending' ? `
-                  <button class="action-btn approve-btn" onclick="adminPanel.approveApplication(${app.id})" title="Approve">
-                    <i class="fas fa-check"></i>
+        
+        try {
+          const response = await fetch('backend/fetch_applications.php');
+          const applications = await response.json();
+          this.applications = applications;
+          
+          if (!applications || applications.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications found</td></tr>';
+            return;
+          }
+          
+          tbody.innerHTML = applications.map(app => `
+            <tr>
+              <td>${app.fullname || app.name}</td>
+              <td>${app.fatherContact || app.motherContact || app.guardianContact || 'N/A'}</td>
+              <td>${app.strand || app.program || 'N/A'}</td>
+              <td>${app.created_at || 'N/A'}</td>
+              <td>
+                <div class="application-documents">
+                  ${app.documents && app.documents.length > 0 ?
+                    app.documents.map(doc => {
+                      const fileName = doc.split('/').pop();
+                      return `<a href="${doc}" target="_blank" class="document-badge" style="color:#388e3c;text-decoration:underline;">${fileName}</a>`;
+                    }).join(' ') :
+                    '<span class="document-badge">No documents</span>'
+                  }
+                </div>
+              </td>
+              <td>
+                <div class="application-actions">
+                  ${(app.status || 'Pending') === 'Pending' ? `
+                    <button class="action-btn approve-btn" onclick="adminPanel.approveApplication(${app.id})" title="Approve">
+                      <i class="fas fa-check"></i>
+                    </button>
+                    <button class="action-btn reject-btn" onclick="adminPanel.rejectApplication(${app.id})" title="Reject">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  ` : ''}
+                  <button class="action-btn view-btn" onclick="adminPanel.viewApplication(${app.id})" title="View Application">
+                    <i class="fas fa-eye"></i>
                   </button>
-                  <button class="action-btn reject-btn" onclick="adminPanel.rejectApplication(${app.id})" title="Reject">
-                    <i class="fas fa-times"></i>
-                  </button>
-                ` : ''}
-                <button class="action-btn view-btn" onclick="adminPanel.viewApplication(${app.id})" title="View Application">
-                  <i class="fas fa-eye"></i>
-                </button>
-              </div>
-            </td>
-            <td><span class="application-status ${app.status.toLowerCase()}">${app.status}</span></td>
-          </tr>
-        `).join('');
+                </div>
+              </td>
+              <td><span class="application-status ${(app.status || 'pending').toLowerCase()}">${app.status || 'Pending'}</span></td>
+            </tr>
+          `).join('');
+        } catch (error) {
+          console.error('Error loading applications:', error);
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:red;">Error loading applications</td></tr>';
+        }
       }
       addStudent(studentData) {
         const newStudent = {
@@ -6853,52 +6882,105 @@ Database Technology College, Inc.</textarea>
           this.showNotification('Course deleted successfully!', 'success');
         }
       }
-      approveApplication(id) {
+      async approveApplication(id) {
         const application = this.applications.find(a => a.id === id);
         if (application) {
-          application.status = 'Approved';
-          const names = application.name.split(' ');
-          const newStudent = {
-            id: Date.now(),
-            username: names[0].toLowerCase() + '.' + names.slice(1).join('').toLowerCase(),
-            firstName: names[0],
-            lastName: names.slice(1).join(' '),
-            email: application.email,
-            program: application.program,
-            year: '1', // Default to Year 1 upon approval
-            status: 'active',
-            phone: application.phone,
-            address: application.address,
-            dob: application.dob,
-            gender: application.gender,
-            lastSchool: application.lastSchool,
-            enrolledDate: new Date().toLocaleDateString(),
-            subjects: [],
-            schedules: []
-          };
-          this.addStudent(newStudent);
-          localStorage.setItem('applications', JSON.stringify(this.applications));
-          this.loadApplicationsTable();
-          this.showNotification('Application approved and student added!', 'success');
-        }
-      }
-      rejectApplication(id) {
-        if (confirm('Are you sure you want to reject this application?')) {
-          const application = this.applications.find(a => a.id === id);
-          if (application) {
-            application.status = 'Rejected';
-            localStorage.setItem('applications', JSON.stringify(this.applications));
-            this.loadApplicationsTable();
-            this.showNotification('Application rejected!', 'warning');
+          try {
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('status', 'Approved');
+            
+            const response = await fetch('backend/update_status.php', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            
+            if (result.status === 'success') {
+              const fullName = application.fullname || application.name || '';
+              const names = fullName.split(', ');
+              const lastName = names[0] || '';
+              const firstNameParts = (names[1] || '').split(' ');
+              const firstName = firstNameParts[0] || '';
+              
+              const newStudent = {
+                id: Date.now(),
+                username: firstName.toLowerCase() + '.' + lastName.toLowerCase(),
+                firstName: firstName,
+                lastName: lastName,
+                email: application.email || '',
+                program: application.strand || application.program,
+                year: '1',
+                status: 'active',
+                phone: application.fatherContact || application.motherContact || application.guardianContact || '',
+                address: [application.address, application.barangay, application.city, application.province].filter(Boolean).join(', '),
+                dob: application.birthDate,
+                gender: application.sex,
+                lastSchool: application.lastSchool,
+                enrolledDate: new Date().toLocaleDateString(),
+                subjects: [],
+                schedules: []
+              };
+              this.addStudent(newStudent);
+              await this.loadApplicationsTable();
+              this.showNotification('Application approved and student added!', 'success');
+            } else {
+              this.showNotification('Error: ' + result.message, 'error');
+            }
+          } catch (error) {
+            console.error('Error approving application:', error);
+            this.showNotification('Error approving application', 'error');
           }
         }
       }
-      deleteApplication(id) {
+      async rejectApplication(id) {
+        if (confirm('Are you sure you want to reject this application?')) {
+          try {
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('status', 'Rejected');
+            
+            const response = await fetch('backend/update_status.php', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            
+            if (result.status === 'success') {
+              await this.loadApplicationsTable();
+              this.showNotification('Application rejected!', 'warning');
+            } else {
+              this.showNotification('Error: ' + result.message, 'error');
+            }
+          } catch (error) {
+            console.error('Error rejecting application:', error);
+            this.showNotification('Error rejecting application', 'error');
+          }
+        }
+      }
+      async deleteApplication(id) {
         if (confirm('Are you sure you want to delete this application?')) {
-          this.applications = this.applications.filter(a => a.id != id);
-          localStorage.setItem('applications', JSON.stringify(this.applications));
-          this.loadApplicationsTable();
-          this.showNotification('Application deleted successfully!', 'success');
+          try {
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('action', 'delete');
+            
+            const response = await fetch('backend/delete_application.php', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            
+            if (result.status === 'success') {
+              await this.loadApplicationsTable();
+              this.showNotification('Application deleted successfully!', 'success');
+            } else {
+              this.showNotification('Error: ' + result.message, 'error');
+            }
+          } catch (error) {
+            console.error('Error deleting application:', error);
+            this.showNotification('Error deleting application', 'error');
+          }
         }
       }
       showNotification(message, type = 'success') {
@@ -7672,53 +7754,59 @@ Database Technology College, Inc.</textarea>
       }
       
       // New method to view application details
-      viewApplication(id) {
-        const application = this.applications.find(a => a.id === id);
-        if (application) {
-          // Store the current application ID
-          currentApplicationId = id;
+      async viewApplication(id) {
+        try {
+          const response = await fetch('backend/get_application.php?id=' + id);
+          const application = await response.json();
           
-          // Create a modal to display application details
-          const modal = document.getElementById('applicationDetailsModal');
-          
-          // Set application details
-          document.getElementById('applicationDetailsName').textContent = application.name;
-          document.getElementById('applicationDetailsProgram').textContent = application.program;
-          
-          // Set status badge
-          const statusElement = document.getElementById('applicationDetailsStatus');
-          statusElement.textContent = application.status;
-          statusElement.className = `application-details-status ${application.status.toLowerCase()}`;
-          
-          // Personal Information
-          document.getElementById('applicationDetailsFullName').textContent = application.name;
-          document.getElementById('applicationDetailsEmail').textContent = application.email;
-          document.getElementById('applicationDetailsPhone').textContent = application.phone;
-          document.getElementById('applicationDetailsAddress').textContent = application.address;
-          document.getElementById('applicationDetailsDOB').textContent = application.dob || 'Not provided';
-          document.getElementById('applicationDetailsGender').textContent = application.gender || 'Not provided';
-          
-          // Educational Background
-          document.getElementById('applicationDetailsLastSchool').textContent = application.lastSchool || 'Not provided';
-          document.getElementById('applicationDetailsYearAttended').textContent = application.yearAttended || 'Not provided';
-          
-          // Application Information
-          document.getElementById('applicationDetailsProgramApplied').textContent = application.program;
-          document.getElementById('applicationDetailsDateSubmitted').textContent = application.submitted;
-          document.getElementById('applicationDetailsStatusText').textContent = application.status;
-          
-          // Documents
-          const documentsList = document.getElementById('applicationDetailsDocumentsList');
-          if (application.requiredDocuments && application.requiredDocuments.length > 0) {
-            documentsList.innerHTML = application.requiredDocuments.map(doc => 
-              `<div class="application-details-documents-item">${doc}</div>`
-            ).join('');
-          } else {
-            documentsList.innerHTML = '<div class="application-details-documents-item">No documents</div>';
+          if (application.error) {
+            alert('Error loading application: ' + application.error);
+            return;
           }
           
-          // Show the modal
+          currentApplicationId = id;
+          
+          const modal = document.getElementById('applicationDetailsModal');
+          
+          document.getElementById('applicationDetailsName').textContent = application.name || application.fullname;
+          document.getElementById('applicationDetailsProgram').textContent = application.strand || application.program;
+          
+          const statusElement = document.getElementById('applicationDetailsStatus');
+          statusElement.textContent = application.status || 'Pending';
+          statusElement.className = `application-details-status ${(application.status || 'pending').toLowerCase()}`;
+          
+          document.getElementById('applicationDetailsFullName').textContent = application.name || application.fullname;
+          document.getElementById('applicationDetailsEmail').textContent = application.email || 'Not provided';
+          document.getElementById('applicationDetailsPhone').textContent = application.fatherContact || application.motherContact || application.guardianContact || 'Not provided';
+          
+          const fullAddress = [application.address, application.barangay, application.city, application.province, application.region].filter(Boolean).join(', ');
+          document.getElementById('applicationDetailsAddress').textContent = fullAddress || 'Not provided';
+          document.getElementById('applicationDetailsDOB').textContent = application.birthDate || 'Not provided';
+          document.getElementById('applicationDetailsGender').textContent = application.sex || 'Not provided';
+          
+          document.getElementById('applicationDetailsLastSchool').textContent = application.lastSchool || 'Not provided';
+          document.getElementById('applicationDetailsYearAttended').textContent = application.lastSY || 'Not provided';
+          
+          document.getElementById('applicationDetailsProgramApplied').textContent = application.strand || application.program || 'Not provided';
+          document.getElementById('applicationDetailsDateSubmitted').textContent = application.created_at || 'Not provided';
+          document.getElementById('applicationDetailsStatusText').textContent = application.status || 'Pending';
+          
+          const documentsList = document.getElementById('applicationDetailsDocumentsList');
+          if (application.documents && application.documents.length > 0) {
+            documentsList.innerHTML = application.documents.map(doc => {
+              const fileName = doc.split('/').pop();
+              return `<div class="application-details-documents-item">
+                <a href="${doc}" target="_blank" style="color: #388e3c; text-decoration: underline;">${fileName}</a>
+              </div>`;
+            }).join('');
+          } else {
+            documentsList.innerHTML = '<div class="application-details-documents-item">No documents uploaded</div>';
+          }
+          
           showModal('applicationDetailsModal');
+        } catch (error) {
+          console.error('Error fetching application details:', error);
+          alert('Error loading application details. Please try again.');
         }
       }
       
@@ -7891,7 +7979,6 @@ function showTrack(track) {
   window.scrollTo({ top: strandInfo.offsetTop - 80, behavior: "smooth" });
 }
 </script>
-<script src="login.js"></script>
 
 </html>
 <!-- ✅ Archive Modal Popup for Add Student to Archive -->
@@ -8029,41 +8116,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Code injected by live-server -->
 <script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
+        // <![CDATA[  <-- For SVG support
+        if ('WebSocket' in window) {
+                (function () {
+                        function refreshCSS() {
+                                var sheets = [].slice.call(document.getElementsByTagName("link"));
+                                var head = document.getElementsByTagName("head")[0];
+                                for (var i = 0; i < sheets.length; ++i) {
+                                        var elem = sheets[i];
+                                        var parent = elem.parentElement || head;
+                                        parent.removeChild(elem);
+                                        var rel = elem.rel;
+                                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                                                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                                                elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                                        }
+                                        parent.appendChild(elem);
+                                }
+                        }
+                        var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                        var address = protocol + window.location.host + window.location.pathname + '/ws';
+                        var socket = new WebSocket(address);
+                        socket.onmessage = function (msg) {
+                                if (msg.data == 'reload') window.location.reload();
+                                else if (msg.data == 'refreshcss') refreshCSS();
+                        };
+                        if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                                console.log('Live reload enabled.');
+                                sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                        }
+                })();
+        }
+        else {
+                console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+        }
+        // ]]>
   
 </script>
 <script>
@@ -8101,57 +8188,15 @@ async function loadApplications() {
     console.error("Error loading applications:", error);
     tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:red;">Error loading data</td></tr>`;
   }
-}<script>
-document.getElementById('loginForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const form = e.target;
-  const fd = new FormData(form);
-  const resp = await fetch('login.php', { method: 'POST', body: fd });
-  const j = await resp.json();
-  const msg = document.getElementById('loginMessage');
-  if (j.status === 'success') {
-    msg.style.color = 'green';
-    msg.textContent = 'Login successful — redirecting...';
-    setTimeout(() => { window.location.href = 'system.php'; }, 700);
-  } else {
-    msg.style.color = 'red';
-    msg.textContent = j.msg || 'Login failed';
-  }
-});
+}
 
 // Call this function when dashboard loads
 document.addEventListener("DOMContentLoaded", () => {
-  if (document.querySelector("#applicationsTable")) {
+  const applicationsTable = document.querySelector("#applicationsTable");
+  if (applicationsTable) {
     loadApplications();
   }
-  
-});<script>
-document.getElementById('admissionForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  
-  const formData = new FormData(this);
-  const data = Object.fromEntries(formData.entries());
-  
-  const response = await fetch('save_application.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-
-  const result = await response.json();
-  
-  if (result.success) {
-    alert('✅ Application Submitted Successfully!');
-    this.reset();
-  } else {
-    alert('❌ Error: ' + result.message);
-  }
 });
-</script>
-
-</script>
-
-
 </script>
 
 </body>
