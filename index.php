@@ -4055,13 +4055,12 @@ body{
         <table class="admin-table" id="students-table" role="table">
           <thead>
             <tr>
-              <th>No.of Student</th>
+              <th>No.</th>
               <th>Name</th>
               <th>Strand</th>
-              <th>LRN</th>
-              <th>School Year</th>
-              <th>Actions</th>
+              <th>Year Level</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="students-tbody">
@@ -4797,11 +4796,11 @@ body{
 <table class="archive-table" id="archive-students-table">
 <thead>
 <tr>
+<th>No.</th>
 <th>Name</th>
-<th>Phone no.</th>
-<th>Program</th>
+<th>Strand</th>
 <th>Year</th>
-<th>Remarks</th>
+<th>Status</th>
 <th>Actions</th>
 </tr>
 </thead>
