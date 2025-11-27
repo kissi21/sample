@@ -5799,7 +5799,7 @@ Database Technology College, Inc.</textarea>
         }
       }
     }
-    function showAdminSection(sectionId) {
+    async function showAdminSection(sectionId) {
       const adminSections = document.querySelectorAll('.admin-sub-section');
       adminSections.forEach(section => {
         section.classList.remove('active');
@@ -5820,11 +5820,11 @@ Database Technology College, Inc.</textarea>
       }
       
       if (sectionId === 'admin-students') {
-        adminPanel.loadStudentsTable();
+        await adminPanel.loadStudentsTable();
       } else if (sectionId === 'admin-applications') {
-        adminPanel.loadApplicationsTable();
+        await adminPanel.loadApplicationsTable();
       } else if (sectionId === 'admin-archive') {
-        adminPanel.loadArchivedStudentsTable();
+        await adminPanel.loadArchivedStudentsTable();
         showArchiveCategory(currentArchiveCategory);
       } else if (sectionId === 'admin-overview') {
         adminPanel.initializeCharts();
@@ -6878,7 +6878,10 @@ Database Technology College, Inc.</textarea>
       }
       async loadStudentsTable(programFilter = 'all', searchTerm = '') {
         const tbody = document.getElementById('students-tbody');
-        if (!tbody) return;
+        if (!tbody) {
+          console.error('students-tbody element not found');
+          return;
+        }
         
         try {
           let url = 'backend/get_students.php?status=all';
@@ -6907,7 +6910,7 @@ Database Technology College, Inc.</textarea>
           }
           
           tbody.innerHTML = filteredStudents.map((student, index) => `
-            <tr>
+            <tr style="height:50px;">
               <td>${index + 1}</td>
               <td>${student.firstName} ${student.lastName}</td>
               <td>${student.strand || 'N/A'}</td>
@@ -6940,7 +6943,7 @@ Database Technology College, Inc.</textarea>
           }
           
           tbody.innerHTML = students.map((student, index) => `
-            <tr>
+            <tr style="height:50px;">
               <td>${index + 1}</td>
               <td>${student.firstName} ${student.lastName}</td>
               <td>${student.strand || 'N/A'}</td>
@@ -6980,20 +6983,25 @@ Database Technology College, Inc.</textarea>
       }
       async loadApplicationsTable() {
         const tbody = document.getElementById('applications-tbody');
-        if (!tbody) return;
+        if (!tbody) {
+          console.error('applications-tbody element not found');
+          return;
+        }
         
         try {
           const response = await fetch('backend/fetch_applications.php');
           const applications = await response.json();
           this.applications = applications;
           
+          console.log('Applications loaded:', applications);
+          
           if (!applications || applications.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications found</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:#666;">No applications found</td></tr>';
             return;
           }
           
           tbody.innerHTML = applications.map(app => `
-            <tr>
+            <tr style="height:50px;">
               <td>${app.fullname || app.name}</td>
               <td>${app.fatherContact || app.motherContact || app.guardianContact || 'N/A'}</td>
               <td>${app.strand || app.program || 'N/A'}</td>
