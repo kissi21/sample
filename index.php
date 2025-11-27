@@ -687,6 +687,94 @@
       background-color: #34495e;
       color: #ffffff;
     }
+    
+    /* Student Dashboard Styles */
+    #student-dashboard {
+      display: flex;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #f8f9fa;
+    }
+    .student-sidebar {
+      background-color: #2e5f4a;
+      color: white;
+      padding: 20px;
+      width: 250px;
+      min-height: 100vh;
+      overflow-y: auto;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+    }
+    .student-sidebar h2 {
+      margin-top: 60px;
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+    .student-sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .student-sidebar ul li {
+      margin: 10px 0;
+    }
+    .student-sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .student-sidebar ul li a:hover,
+    .student-sidebar ul li a.active {
+      background-color: #388e3c;
+    }
+    .student-main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+    .student-sub-section {
+      display: none;
+    }
+    .student-sub-section.active {
+      display: block;
+    }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .subject-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-left: 5px solid #388e3c;
+    }
+    .subject-card h3 {
+      margin: 0 0 10px 0;
+      color: #2e5f4a;
+      font-size: 16px;
+    }
+    .subject-card .code {
+      color: #666;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .subject-card .semester {
+      color: #999;
+      font-size: 13px;
+      background: #f0f0f0;
+      padding: 5px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    
     #admin-dashboard .admin-main-content {
       flex: 1;
       padding: 30px;
@@ -5751,6 +5839,97 @@ Database Technology College, Inc.</textarea>
         console.error(err);
         return false;
       });
+    }
+    
+    function loadStudentDashboard() {
+      document.getElementById('studentDate').textContent = new Date().toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+      
+      const curriculum = {
+        'ABM': {
+          'grade11': {
+            '1st_semester': {
+              'core': [
+                {code:'ORAL11', name:'Oral Communication in Context'},
+                {code:'GMATH11', name:'General Mathematics'},
+                {code:'EARTH11', name:'Earth and Life Science'},
+                {code:'PD11', name:'Personal Development'},
+                {code:'LIT11', name:'21st Century Literature'},
+                {code:'PE11', name:'Physical Education and Health'}
+              ],
+              'applied': [{code:'FIL11', name:'Filipino sa Piling Larangan'}],
+              'specialized': [{code:'BUSM11', name:'Business Mathematics'},{code:'BUSE11', name:'Business Ethics'}]
+            },
+            '2nd_semester': {
+              'core': [
+                {code:'READWRITE11', name:'Reading and Writing Skills'},
+                {code:'KOMUN11', name:'Komunikasyon'},
+                {code:'STAT11', name:'Statistics and Probability'},
+                {code:'ORAL11B', name:'Oral Communication'},
+                {code:'PE11B', name:'Physical Education and Health'}
+              ],
+              'applied': [{code:'ENGACAD11', name:'English for Academic Purposes'},{code:'RESEARCH1', name:'Research 1'}],
+              'specialized': [{code:'BUSOM11', name:'Organization and Management'},{code:'APECO11', name:'Applied Economics'}]
+            }
+          },
+          'grade12': {
+            '1st_semester': {
+              'core': [{code:'UNDCUL12', name:'Understanding Culture'},{code:'CONTEMPART12', name:'Contemporary Arts'},{code:'PE12', name:'PE and Health'}],
+              'applied': [{code:'RESEARCH2', name:'Research 2'}],
+              'specialized': [{code:'FUNDACCT12', name:'Fundamentals of Accountancy'},{code:'BUSFIN12', name:'Business Finance'}]
+            },
+            '2nd_semester': {
+              'core': [{code:'PHYSCI12', name:'Physical Science'},{code:'PHILHUMAN12', name:'Philosophy'},{code:'MEDIA12', name:'Media Literacy'},{code:'PE12B', name:'PE and Health'}],
+              'applied': [{code:'EMPTECH12', name:'Empowerment Technologies'},{code:'INQUIRE12', name:'Inquiries & Investigations'}],
+              'specialized': [{code:'FUNDACCT12B', name:'Fundamentals of Accountancy 2'},{code:'ENTRE12', name:'Entrepreneurship'},{code:'WORKIMM12', name:'Work Immersion'}]
+            }
+          }
+        },
+        'EPAS': {
+          'grade11': {
+            '1st_semester': {
+              'core': [{code:'ORAL11', name:'Oral Communication'},{code:'GMATH11', name:'General Mathematics'},{code:'EARTH11', name:'Earth and Life Science'},{code:'PD11', name:'Personal Development'},{code:'LIT11', name:'21st Century Literature'},{code:'PE11', name:'PE and Health'}],
+              'applied': [{code:'FIL11', name:'Filipino sa Piling Larangan'}],
+              'specialized': [{code:'EPAS11', name:'Electronic Products Assembly & Servicing'}]
+            },
+            '2nd_semester': {
+              'core': [{code:'READWRITE11', name:'Reading and Writing'},{code:'KOMUN11', name:'Komunikasyon'},{code:'STAT11', name:'Statistics'},{code:'PE11B', name:'PE and Health'}],
+              'applied': [{code:'ENGACAD11', name:'English for Academic'},{code:'PRACT1', name:'Practical Research 1'}],
+              'specialized': [{code:'EPAS11B', name:'Electronic Products Assembly & Servicing'}]
+            }
+          },
+          'grade12': {
+            '1st_semester': {
+              'core': [{code:'UNDCUL12', name:'Understanding Culture'},{code:'CONTEMPART12', name:'Contemporary Arts'},{code:'PE12', name:'PE and Health'}],
+              'applied': [{code:'PRACT2', name:'Practical Research 2'}],
+              'specialized': [{code:'EPAS12', name:'Electronic Products Assembly & Servicing'}]
+            },
+            '2nd_semester': {
+              'core': [{code:'PHYSCI12', name:'Physical Science'},{code:'PHILHUMAN12', name:'Philosophy'},{code:'MEDIA12', name:'Media Literacy'},{code:'PE12B', name:'PE and Health'}],
+              'applied': [{code:'EMPTECH12', name:'Empowerment Technologies'}],
+              'specialized': [{code:'EPAS12B', name:'Electronic Products Assembly & Servicing'},{code:'WORKIMM12', name:'Work Immersion'}]
+            }
+          }
+        }
+      };
+      
+      const strand = 'ABM';
+      const yearLevel = 'grade11';
+      const subjects = curriculum[strand]?.[yearLevel] || {};
+      
+      let html = '';
+      Object.keys(subjects).forEach(semester => {
+        const semesterData = subjects[semester];
+        html += `<h2 style="color:#2e5f4a; margin-top:30px; margin-bottom:15px;">${semester.replace(/_/g,' ').toUpperCase()}</h2>`;
+        
+        Object.keys(semesterData).forEach(category => {
+          html += `<h3 style="color:#388e3c; font-size:14px; margin:15px 0 10px 0; text-transform:capitalize;">${category} Subjects:</h3>`;
+          semesterData[category].forEach(subject => {
+            html += `<div class="subject-card"><h3>${subject.name}</h3><div class="code">Code: ${subject.code}</div><span class="semester">${semester}</span></div>`;
+          });
+        });
+      });
+      
+      document.getElementById('subjectsGrid').innerHTML = html;
     }
     
     function logout() {
