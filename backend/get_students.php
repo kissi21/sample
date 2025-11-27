@@ -1,0 +1,30 @@
+<?php
+header('Content-Type: application/json');
+require_once '../config.php';
+
+$status = $_GET['status'] ?? 'all';
+$program = $_GET['program'] ?? 'all';
+
+try {
+    $query = "SELECT * FROM students WHERE 1=1";
+    $params = [];
+    
+    if ($status !== 'all') {
+        $query .= " AND enrollment_status = ?";
+        $params[] = $status;
+    }
+    
+    if ($program !== 'all') {
+        $query .= " AND strand = ?";
+        $params[] = $program;
+    }
+    
+    $stmt = $conn->prepare($query);
+    $stmt->execute($params);
+    $students = $stmt->fetchAll();
+    
+    echo json_encode(['success' => true, 'data' => $students]);
+} catch(Exception $e) {
+    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+}
+?>
