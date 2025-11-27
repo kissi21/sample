@@ -5800,8 +5800,7 @@ Database Technology College, Inc.</textarea>
         }
       }
     }
-    async function showAdminSection(sectionId) {
-    
+    function showAdminSection(sectionId) {
       const adminSections = document.querySelectorAll('.admin-sub-section');
       adminSections.forEach(section => {
         section.classList.remove('active');
@@ -5822,11 +5821,11 @@ Database Technology College, Inc.</textarea>
       }
       
       if (sectionId === 'admin-students') {
-        await adminPanel.loadStudentsTable();
+        adminPanel.loadStudentsTable();
       } else if (sectionId === 'admin-applications') {
-        await adminPanel.loadApplicationsTable();
+        adminPanel.loadApplicationsTable();
       } else if (sectionId === 'admin-archive') {
-        await adminPanel.loadArchivedStudentsTable();
+        adminPanel.loadArchivedStudentsTable();
         showArchiveCategory(currentArchiveCategory);
       } else if (sectionId === 'admin-overview') {
         adminPanel.initializeCharts();
@@ -6862,11 +6861,13 @@ Database Technology College, Inc.</textarea>
         document.getElementById('adminDashboardLink').style.display = 'block';
         document.querySelector('.navbar').style.display = 'none';
         showPage('admin-dashboard');
-        this.initializeCharts();
-        this.loadStudentsTable();
-        this.loadCoursesTable();
-        this.loadApplicationsTable();
-        this.loadArchivedStudentsTable();
+        setTimeout(() => {
+          this.initializeCharts();
+          this.loadStudentsTable();
+          this.loadCoursesTable();
+          this.loadApplicationsTable();
+          this.loadArchivedStudentsTable();
+        }, 100);
       }
       logout() {
         this.currentUser = null;
