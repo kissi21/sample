@@ -3656,10 +3656,17 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="dashboard-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
 <div>
 <h1 style="margin:0;font-size:28px;color:#333;">Dashboard</h1>
-<div style="display:flex;gap:10px;margin-top:8px;align-items:center;color:#666;">
-<input type="text" placeholder="Search for students/scholarships" style="padding:8px 12px;border:1px solid #ddd;border-radius:6px;width:300px;"/>
-<span style="font-size:20px;cursor:pointer;"><i class="fas fa-bell"></i></span>
-<div style="width:32px;height:32px;background:#333;border-radius:50%;"></div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;color:#666;">
+<span style="font-size:22px;cursor:pointer;"><i class="fas fa-bell"></i></span>
+<div style="position:relative;">
+<div style="width:40px;height:40px;background:#056731;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:18px;" onclick="toggleProfileMenu()">A</div>
+<div id="profileMenu" style="position:absolute;top:50px;right:0;background:white;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;">
+<div style="padding:12px 16px;border-bottom:1px solid #eee;font-weight:600;color:#333;">Admin User</div>
+<a onclick="showAdminSection('admin-settings')" style="display:block;padding:12px 16px;color:#333;text-decoration:none;cursor:pointer;border-bottom:1px solid #eee;"><i class="fas fa-cog"></i> Settings</a>
+<a onclick="logout()" style="display:block;padding:12px 16px;color:#d32f2f;text-decoration:none;cursor:pointer;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+</div>
 </div>
 </div>
 </div>
