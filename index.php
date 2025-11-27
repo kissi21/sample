@@ -5800,7 +5800,7 @@ Database Technology College, Inc.</textarea>
         }
       }
     }
-    function showAdminSection(sectionId) {
+    async function showAdminSection(sectionId) {
     
       const adminSections = document.querySelectorAll('.admin-sub-section');
       adminSections.forEach(section => {
@@ -5821,19 +5821,16 @@ Database Technology College, Inc.</textarea>
         event.target.classList.add('active');
       }
       
-      setTimeout(() => {
-        if (sectionId === 'admin-students') {
-          adminPanel.loadStudentsTable();
-        } else if (sectionId === 'admin-applications') {
-          adminPanel.loadApplicationsTable();
-        } else if (sectionId === 'admin-archive') {
-          adminPanel.loadArchivedStudentsTable();
-          showArchiveCategory(currentArchiveCategory); // Load the default category
-        } else if (sectionId === 'admin-overview') {
-          // Initialize charts when overview is shown
-          adminPanel.initializeCharts();
-        }
-      }, 100);
+      if (sectionId === 'admin-students') {
+        await adminPanel.loadStudentsTable();
+      } else if (sectionId === 'admin-applications') {
+        await adminPanel.loadApplicationsTable();
+      } else if (sectionId === 'admin-archive') {
+        await adminPanel.loadArchivedStudentsTable();
+        showArchiveCategory(currentArchiveCategory);
+      } else if (sectionId === 'admin-overview') {
+        adminPanel.initializeCharts();
+      }
     }
     
     function handleLogin(username, password) {
@@ -8018,12 +8015,13 @@ Database Technology College, Inc.</textarea>
       }
     }
     const adminPanel = new AdminPanel();
-    function handleLoginSubmit(event) {
+    async function handleLoginSubmit(event) {
       event.preventDefault();
       const username = document.getElementById('loginUsername').value;
       const password = document.getElementById('loginPassword').value;
       const messageDiv = document.getElementById('loginMessage');
-      if (adminPanel.handleLogin(username, password)) {
+      const success = await adminPanel.handleLogin(username, password);
+      if (success) {
         messageDiv.innerHTML = '<div style="color: green;">Login successful!</div>';
         setTimeout(() => { messageDiv.innerHTML = ''; }, 2000);
       } else {
