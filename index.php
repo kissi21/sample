@@ -3657,18 +3657,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 <h1 style="margin:0;font-size:28px;color:#333;">Dashboard</h1>
 </div>
-<div style="display:flex;gap:20px;align-items:center;color:#666;">
-<span style="font-size:22px;cursor:pointer;"><i class="fas fa-bell"></i></span>
-<div style="position:relative;">
-<div style="width:40px;height:40px;background:#056731;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:18px;" onclick="toggleProfileMenu()">A</div>
-<div id="profileMenu" style="position:absolute;top:50px;right:0;background:white;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;">
-<div style="padding:12px 16px;border-bottom:1px solid #eee;font-weight:600;color:#333;">Admin User</div>
-<a onclick="showAdminSection('admin-settings')" style="display:block;padding:12px 16px;color:#333;text-decoration:none;cursor:pointer;border-bottom:1px solid #eee;"><i class="fas fa-cog"></i> Settings</a>
-<a onclick="logout()" style="display:block;padding:12px 16px;color:#d32f2f;text-decoration:none;cursor:pointer;"><i class="fas fa-sign-out-alt"></i> Logout</a>
-</div>
-</div>
-</div>
-</div>
 </div>
 
 <!-- Stats Cards -->
@@ -6841,14 +6829,35 @@ Database Technology College, Inc.</textarea>
           localStorage.setItem('generalSettings', JSON.stringify(this.settings.general));
         }
       }
-      handleLogin(username, password) {
-        if (username === this.adminCredentials.username && password === this.adminCredentials.password) {
-          this.currentUser = { type: 'admin', username: 'Administrator' };
-          sessionStorage.setItem('currentUser', JSON.stringify(this.currentUser));
-          this.showAdminDashboard();
-          return true;
+      async handleLogin(username, password) {
+        try {
+          const formData = new FormData();
+          formData.append('username', username);
+          formData.append('password', password);
+          
+          const response = await fetch('backend/login.php', {
+            method: 'POST',
+            body: formData
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            this.currentUser = {
+              id: result.id,
+              username: result.username,
+              fullname: result.fullname,
+              role: result.role
+            };
+            sessionStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+            this.showAdminDashboard();
+            return true;
+          }
+          return false;
+        } catch (error) {
+          console.error('Login error:', error);
+          return false;
         }
-        return false;
       }
       
       showAdminDashboard() {
@@ -7140,49 +7149,24 @@ Database Technology College, Inc.</textarea>
         }
       }
       async approveApplication(id) {
-        const application = this.applications.find(a => a.id === id);
-        if (application) {
+        if (confirm('Approve this application?')) {
           try {
             const formData = new FormData();
-            formData.append('id', id);
-            formData.append('status', 'Approved');
+            formData.append('application_id', id);
             
-            const response = await fetch('backend/update_status.php', {
+            const response = await fetch('backend/add_student_from_application.php', {
               method: 'POST',
               body: formData
             });
             const result = await response.json();
             
-            if (result.status === 'success') {
-              const fullName = application.fullname || application.name || '';
-              const names = fullName.split(', ');
-              const lastName = names[0] || '';
-              const firstNameParts = (names[1] || '').split(' ');
-              const firstName = firstNameParts[0] || '';
-              
-              const newStudent = {
-                id: Date.now(),
-                username: firstName.toLowerCase() + '.' + lastName.toLowerCase(),
-                firstName: firstName,
-                lastName: lastName,
-                email: application.email || '',
-                program: application.strand || application.program,
-                year: '1',
-                status: 'active',
-                phone: application.fatherContact || application.motherContact || application.guardianContact || '',
-                address: [application.address, application.barangay, application.city, application.province].filter(Boolean).join(', '),
-                dob: application.birthDate,
-                gender: application.sex,
-                lastSchool: application.lastSchool,
-                enrolledDate: new Date().toLocaleDateString(),
-                subjects: [],
-                schedules: []
-              };
-              this.addStudent(newStudent);
+            if (result.success) {
               await this.loadApplicationsTable();
-              this.showNotification('Application approved and student added!', 'success');
+              await this.loadStudentsTable();
+              this.initializeCharts();
+              this.showNotification('Application approved! Student added to students list.', 'success');
             } else {
-              this.showNotification('Error: ' + result.message, 'error');
+              this.showNotification('Error: ' + result.error, 'error');
             }
           } catch (error) {
             console.error('Error approving application:', error);
@@ -7191,23 +7175,22 @@ Database Technology College, Inc.</textarea>
         }
       }
       async rejectApplication(id) {
-        if (confirm('Are you sure you want to reject this application?')) {
+        if (confirm('Reject and delete this application?')) {
           try {
             const formData = new FormData();
-            formData.append('id', id);
-            formData.append('status', 'Rejected');
+            formData.append('application_id', id);
             
-            const response = await fetch('backend/update_status.php', {
+            const response = await fetch('backend/reject_application.php', {
               method: 'POST',
               body: formData
             });
             const result = await response.json();
             
-            if (result.status === 'success') {
+            if (result.success) {
               await this.loadApplicationsTable();
-              this.showNotification('Application rejected!', 'warning');
+              this.showNotification('Application rejected and deleted!', 'warning');
             } else {
-              this.showNotification('Error: ' + result.message, 'error');
+              this.showNotification('Error: ' + result.error, 'error');
             }
           } catch (error) {
             console.error('Error rejecting application:', error);
